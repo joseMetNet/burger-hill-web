@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burger Hill · El parche de los amigos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Cooper';src:url(img/cooper.woff2) format('woff2');font-weight:900;font-display:swap}
+:root{--barra:0px;--lh:clamp(64px,10vw,140px);--negro:#0d0d0d;--negro2:#171717;--crema:#F3EEE6;--mostaza:#FAAF40;--rojo:#EC1C24;--verde:#8BC53F;--vino:#4c1222;--lima:#DAFF00;--rosa:#FF5FE0;--gris:#bdb5a8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{margin:0;background:var(--negro);color:var(--crema);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.cooper{font-family:Cooper,Georgia,serif;font-weight:900}
+.eyebrow{font-family:Antonio,sans-serif;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--mostaza);margin:0}
+h1,h2,h3{margin:0}
+h2.titulo{font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(38px,5.4vw,76px);line-height:.95;letter-spacing:-.01em}
+.lead{font-size:19px;line-height:1.6;margin:0;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;transition:transform .15s ease}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn svg{flex:none}
+.btn-mostaza{background:var(--mostaza);color:var(--negro)}
+.btn-crema{background:var(--crema);color:var(--negro)}
+.btn-negro{background:var(--negro);color:var(--mostaza)}
+.btn-borde{border:2px solid currentColor}
+section{position:relative}
+
+/* ------- Encabezado ------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(13,13,13,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca img{width:46px;height:46px}
+.marca span{font-family:Antonio,sans-serif;font-weight:700;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--mostaza)}
+.menu{display:flex;gap:18px;font-family:Antonio,sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.menu a{text-decoration:none;color:var(--crema);opacity:.82;white-space:nowrap}
+@media (max-width:1240px){.menu{gap:12px;font-size:13px;letter-spacing:.04em}.marca span{font-size:17px}}
+@media (max-width:1100px){.marca span{display:none}}
+.menu a:hover,.menu a.on{opacity:1;color:var(--mostaza)}
+.top .btn{min-height:46px;padding:0 20px;font-size:15px}
+
+
+.sedes-estado{display:flex;justify-content:center;gap:10px;padding:0 12px 8px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.sedes-estado::-webkit-scrollbar{display:none}
+.sedes-estado .estado{color:var(--crema);font-size:12.5px;padding:5px 12px;border-color:rgba(243,238,230,.25);flex:none}
+.top.claro .sedes-estado .estado{color:var(--negro);border-color:rgba(13,13,13,.25)}
+@media (max-width:560px){.sedes-estado{display:grid;grid-template-columns:1fr 1fr;gap:6px;white-space:normal;overflow:visible}.sedes-estado .estado{font-size:11px;line-height:1.25;padding:5px 10px;border-radius:14px;align-self:stretch}.sedes-estado .estado i{flex:none}}
+
+/* ------- 1 · Bienvenida (animación de la opción D) ------- */
+#inicio{position:relative;height:calc(min(100vh,860px) + 1100px);background:var(--crema)}
+.escena{position:sticky;top:0;height:min(100vh,860px);overflow:hidden;background:var(--negro)}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fade 18s infinite;transform:scale(1.06)}
+.s2{animation-delay:6s}.s3{animation-delay:12s}
+@keyframes fade{0%{opacity:0;transform:scale(1.06)}6%{opacity:1}33%{opacity:1}40%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.82) 0%,rgba(10,10,10,.55) 55%,rgba(10,10,10,.35) 100%)}
+.hero{position:relative;z-index:2;max-width:1280px;height:100%;margin:0 auto;padding:104px 24px 0;display:flex;flex-direction:column;justify-content:center;gap:22px;color:var(--crema);will-change:transform,opacity}
+.hero h1{font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(50px,8vw,116px);line-height:.9;letter-spacing:-.01em;max-width:950px}
+.hero h1 span{color:var(--mostaza)}
+.hero .acciones{display:flex;flex-wrap:wrap;gap:12px}
+.pista{position:absolute;bottom:28px;left:24px;font-family:Antonio,sans-serif;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.estado{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;border:1.5px solid rgba(243,238,230,.3);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.estado i{width:9px;height:9px;border-radius:50%;background:var(--verde)}
+.circulo{position:absolute;z-index:3;left:50%;bottom:0;width:2800px;height:2800px;margin-left:-1400px;margin-bottom:-1400px;border-radius:50%;background:var(--crema);transform:scale(0);will-change:transform}
+.circulo svg{position:absolute;inset:0;width:100%;height:100%}
+.arco{font-family:Cooper,Georgia,serif;font-weight:900;font-size:96px}
+.revela{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px 6vh;pointer-events:none;color:var(--negro);text-align:center}
+.revela img{width:min(400px,66vw);height:auto;opacity:0;filter:drop-shadow(0 30px 30px rgba(0,0,0,.18));will-change:transform,opacity}
+.revela div{opacity:0;margin-top:10px;will-change:transform,opacity}
+.revela h2{font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(30px,3.6vw,52px);line-height:1}
+.revela h2 span{color:var(--rojo)}
+.revela p{margin:10px auto 0;max-width:560px;font-size:17px;line-height:1.5;color:#45403A}
+.top.claro{background:rgba(243,238,230,.94)}
+.top.claro .menu a{color:var(--negro)}
+.top.claro .marca span{color:var(--negro)}
+@media (max-width:820px){.circulo{width:1900px;height:1900px;margin-left:-950px;margin-bottom:-950px}.arco{font-size:58px}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}.s1{opacity:1}}
+
+/* ------- bloques ------- */
+.bloque{padding:110px 0}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:center}
+.texto{display:flex;flex-direction:column;gap:20px}
+.foto{border-radius:32px;overflow:hidden;position:relative}
+.foto img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid currentColor;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.precios{display:flex;flex-wrap:wrap;gap:12px}
+.precio{background:rgba(243,238,230,.06);border:1px solid rgba(243,238,230,.12);border-radius:18px;padding:14px 20px;min-width:150px}
+.precio small{display:block;color:var(--gris);font-size:13px;font-weight:600;margin-bottom:2px}
+.precio b{font-family:Cooper,Georgia,serif;font-size:28px;font-weight:900;color:var(--mostaza)}
+
+/* 2 · BBC */
+#bbc{background:var(--negro)}
+#bbc .foto{aspect-ratio:4/5}
+.bbc-sello{position:absolute;left:20px;bottom:20px;right:20px;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.bbc-sello img{width:180px;height:auto}
+.bbc-sello span{font-family:Antonio,sans-serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--crema)}
+.por{font-family:Cooper,Georgia,serif;color:var(--mostaza)}
+
+/* 3 · Deportes */
+#deportes{background:var(--mostaza);color:var(--negro)}
+#deportes .eyebrow{color:var(--negro)}
+.envivo{display:inline-flex;align-items:center;gap:10px;background:var(--negro);color:#fff;border-radius:999px;padding:9px 16px 9px 12px;font-family:Antonio,sans-serif;font-weight:700;letter-spacing:.14em;font-size:15px;align-self:flex-start}
+.envivo i{width:12px;height:12px;border-radius:50%;background:var(--rojo);animation:late 1.2s infinite}
+@keyframes late{50%{opacity:.25}}
+.marcador{background:var(--negro);color:var(--crema);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:18px;box-shadow:10px 10px 0 rgba(13,13,13,.18)}
+.marcador .pantalla{border-radius:18px;overflow:hidden;aspect-ratio:16/10;position:relative}
+.marcador .pantalla img{width:100%;height:100%;object-fit:cover}
+.marcador .pantalla::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.7))}
+.marcador .tablero{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:flex;justify-content:space-between;align-items:center;font-family:Antonio,sans-serif;font-weight:700;letter-spacing:.06em;font-size:18px;color:#fff}
+.marcador .tablero b{font-family:Cooper,Georgia,serif;font-size:30px;color:var(--mostaza);letter-spacing:0}
+.lista-check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.lista-check li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.5}
+.lista-check svg{flex:none;margin-top:3px}
+
+/* 4 · Niños */
+#ninos{background:var(--crema);color:var(--negro)}
+#ninos .eyebrow{color:#9a6a12}
+#ninos h2.titulo{font-size:clamp(36px,4.2vw,60px)}
+.combos{display:flex;flex-direction:column;gap:16px}
+.combo{background:#fff;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr);align-items:stretch;box-shadow:0 12px 30px rgba(13,13,13,.06)}
+.combo img{width:100%;height:100%;min-height:200px;aspect-ratio:1/1;object-fit:cover}
+.combo div{padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.combo .tag{align-self:flex-start;background:var(--mostaza);color:var(--negro);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.combo h3{font-family:Antonio,sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.02em}
+.combo p{margin:0;color:#5c554a;line-height:1.45;font-size:15px}
+.combo b{font-family:Cooper,Georgia,serif;font-size:24px;color:var(--rojo)}
+.juguete{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.juguete div{background:var(--negro);color:var(--crema);border-radius:22px;padding:20px 16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.juguete b{font-size:16px}
+.juguete span{font-size:14px;color:var(--gris);line-height:1.4}
+
+/* 5 · Tinto de verano */
+#vinito{background:radial-gradient(120% 90% at 80% 20%,#6a1830 0,var(--vino) 55%,#2e0a15 100%);overflow:hidden;position:relative}
+#vinito .eyebrow{color:#f2b8c4}
+.tv{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center;position:relative}
+.tv-fondo{display:none;position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(120px,19vw,300px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(242,184,196,.12);white-space:nowrap;pointer-events:none;user-select:none}
+.tv-txt{display:flex;flex-direction:column;gap:22px;position:relative;z-index:1}
+.tv-txt .titulo{max-width:13ch}
+.tv-txt .titulo span{color:#f2b8c4;display:block}
+.tv-txt .lead{color:#f0d9de;max-width:46ch}
+.tv-carta{background:rgba(20,4,9,.45);border:1px solid rgba(242,184,196,.16);border-radius:30px;padding:10px 26px 22px;backdrop-filter:blur(4px)}
+.tv-carta ul{list-style:none;margin:0;padding:0}
+.tv-carta li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 0;border-bottom:1px dashed rgba(243,238,230,.16)}
+.tv-carta li:last-child{border-bottom:0}
+.tv-carta li b{display:block;font-family:Antonio,sans-serif;font-size:23px;letter-spacing:.03em;text-transform:uppercase;line-height:1.05}
+.tv-carta li small{color:#e3bcc6;font-size:14px}
+.tv-carta li strong{font-family:Cooper,Georgia,serif;font-size:26px;color:var(--crema)}
+.copita{width:24px;height:34px;position:relative;justify-self:center}
+.copita::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;border-radius:2px 2px 12px 12px;background:linear-gradient(180deg,rgba(255,255,255,.18) 0 35%,var(--c,#9b1f3a) 35%)}
+.copita::after{content:"";position:absolute;left:50%;top:20px;width:14px;height:13px;margin-left:-7px;background:linear-gradient(var(--pie,rgba(255,255,255,.55)),var(--pie,rgba(255,255,255,.55))) center top/2px 11px no-repeat,linear-gradient(var(--pie,rgba(255,255,255,.55)),var(--pie,rgba(255,255,255,.55))) center bottom/14px 2px no-repeat}
+.tv-carta li.estrella{margin:0 -14px;padding:18px 14px;border-radius:20px;background:var(--mostaza);color:var(--negro);border-bottom:0}
+.tv-carta li.estrella small{color:#5a3a12;font-weight:600}
+.tv-carta li.estrella strong{color:var(--negro)}
+.tv-carta li.estrella .copita::before{background:linear-gradient(180deg,rgba(0,0,0,.08) 0 30%,#b3203f 30%)}
+.tv-carta li.estrella .copita{--pie:rgba(0,0,0,.5)}
+.tv-media{position:relative;justify-self:center;width:min(100%,430px);z-index:1}
+.tv-marco{position:relative;aspect-ratio:9/14;border-radius:200px 200px 34px 34px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 8px rgba(242,184,196,.12)}
+.tv-marco video{width:100%;height:100%;object-fit:cover;display:block}
+.tv-marco::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(46,10,21,.55));pointer-events:none}
+.tv-sello{position:absolute;left:-58px;top:42%;width:150px;height:150px;border-radius:50%;background:var(--mostaza);color:var(--negro);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.tv-sello svg{position:absolute;inset:0;width:100%;height:100%;animation:girar 16s linear infinite}
+.tv-sello text{font-family:Antonio,sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;fill:var(--negro)}
+.tv-sello b{font-family:Cooper,Georgia,serif;font-size:25px;line-height:.9;text-align:center}
+@keyframes girar{to{transform:rotate(360deg)}}
+.tv-tag{position:absolute;right:-18px;bottom:40px;display:flex;align-items:center;gap:10px;background:var(--crema);color:var(--negro);border-radius:999px;padding:10px 18px;font-family:Antonio,sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:15px;transform:rotate(-4deg);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.tv-tag i{width:10px;height:10px;border-radius:50%;background:#4fb8e8;box-shadow:0 0 0 4px rgba(79,184,232,.25)}
+@media (max-width:980px){.tv{grid-template-columns:1fr;gap:56px}.tv-media{order:-1;width:min(78%,380px)}.tv-fondo{display:block;bottom:auto;top:30%}}
+@media (max-width:560px){.tv-media{width:74%}.tv-sello{width:112px;height:112px;left:-40px}.tv-sello text{font-size:11px}.tv-sello b{font-size:18px}.tv-tag{right:-26px;font-size:13px;padding:8px 14px}.tv-carta{padding:6px 18px 16px;border-radius:24px}.tv-carta li{gap:12px}.tv-carta li b{font-size:19px}.tv-carta li strong{font-size:21px}.tv-carta li.estrella{margin:0 -8px;padding:16px 8px}}
+@media (prefers-reduced-motion:reduce){.tv-sello svg{animation:none}}
+
+/* Música pa' parchar */
+#musica{background:var(--negro2)}
+.lista{background:#121212;border-radius:28px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.playlist{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;text-decoration:none;color:#fff;padding:10px;border-radius:20px;background:linear-gradient(135deg,#3a2a10,#121212 70%)}
+.portada{aspect-ratio:1/1;border-radius:12px;background:var(--mostaza);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.portada img{width:72%}
+.datos{display:flex;flex-direction:column;gap:6px;position:relative;min-height:180px;justify-content:flex-end;padding:0 76px 4px 0}
+.datos small{font-size:13px;font-weight:700;color:#b3b3b3}
+.datos strong{font-size:clamp(28px,3vw,42px);font-weight:900;letter-spacing:-.02em;line-height:1}
+.datos span{font-size:14px;color:#b3b3b3}
+.play{position:absolute;right:6px;bottom:0;width:58px;height:58px;border-radius:50%;background:#1ED760;color:#000;display:flex;align-items:center;justify-content:center;transition:transform .15s ease}
+.playlist:hover .play{transform:scale(1.07)}
+.pistas{display:flex;flex-direction:column;gap:10px;padding:18px 12px 8px}
+.pistas i{display:block;height:12px;border-radius:6px;background:#2a2a2a}
+.pistas i:nth-child(1){width:82%}.pistas i:nth-child(2){width:64%}.pistas i:nth-child(3){width:74%}.pistas i:nth-child(4){width:52%}
+@media (max-width:560px){.playlist{grid-template-columns:110px minmax(0,1fr);gap:14px}.datos{min-height:110px;padding-right:0;padding-bottom:64px}.play{width:50px;height:50px;right:auto;left:0;bottom:0}}
+.btn-spotify{background:#1ED760;color:#000}
+.ondas{display:flex;gap:6px;align-items:flex-end;height:42px}
+.ondas i{width:8px;border-radius:4px;background:var(--mostaza);animation:onda 1s ease-in-out infinite}
+.ondas i:nth-child(2){animation-delay:.15s}.ondas i:nth-child(3){animation-delay:.3s}.ondas i:nth-child(4){animation-delay:.45s}.ondas i:nth-child(5){animation-delay:.6s}
+@keyframes onda{0%,100%{height:10px}50%{height:42px}}
+@media (prefers-reduced-motion:reduce){.ondas i{animation:none;height:24px}}
+
+/* 6 · Burger Vibes */
+#vibes{background:var(--negro)}
+.franja{height:26px;background-image:repeating-linear-gradient(90deg,var(--lima) 0 26px,var(--rosa) 26px 52px)}
+.vibes-cab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.pilares{display:flex;flex-wrap:wrap;gap:10px}
+.pilares span{background:var(--lima);color:var(--negro);border-radius:999px;padding:12px 22px;font-family:Antonio,sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.pilares span:nth-child(even){background:var(--rosa)}
+.galeria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:340px;gap:14px;margin-top:56px}
+.galeria figure{margin:0;border-radius:24px;overflow:hidden;position:relative}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.galeria figure:hover img{transform:scale(1.04)}
+
+/* 7 · Aliados */
+#aliados{background:#fff;color:var(--negro);overflow:hidden}
+#aliados .eyebrow{color:#9a6a12}
+.carrusel{margin-top:44px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pista-logos{display:flex;gap:18px;width:max-content;animation:carrusel 40s linear infinite}
+.carrusel:hover .pista-logos{animation-play-state:paused}
+@keyframes carrusel{to{transform:translateX(calc(-50% - 9px))}}
+.pista-logos figure{margin:0;flex:none;width:210px;height:150px;background:#fff;border:1.5px solid #eee7da;border-radius:22px;display:flex;align-items:center;justify-content:center;padding:22px}
+.pista-logos img{max-width:100%;max-height:100%;object-fit:contain}
+.pista-logos figure.oscuro{background:#000;border-color:#000}
+@media (max-width:560px){.pista-logos figure{width:150px;height:110px;padding:14px}.pista-logos{animation-duration:30s}}
+@media (prefers-reduced-motion:reduce){.pista-logos{animation:none}.carrusel{overflow-x:auto}}
+
+/* Pie */
+footer{background:var(--negro);color:#d6cfc3}
+.pie{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:flex-start;padding:60px 24px 40px}
+.pie-marca{display:flex;flex-direction:column;gap:14px;flex:0 1 260px}
+.pie-marca{flex:0 1 300px}
+.rodar{position:relative;height:126px;width:100%;max-width:300px}
+.rodar img{width:116px;height:116px;position:absolute;left:0;top:0;animation:rodar 4.5s ease-in-out infinite alternate}
+.rodar::after{content:"";position:absolute;left:8px;top:118px;width:100px;height:10px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(3px);animation:sombra 4.5s ease-in-out infinite alternate}
+@keyframes rodar{from{transform:translateX(0) rotate(0deg)}to{transform:translateX(var(--rueda,180px)) rotate(178deg)}}
+@keyframes sombra{from{transform:translateX(0)}to{transform:translateX(var(--rueda,180px))}}
+@media (prefers-reduced-motion:reduce){.rodar img,.rodar::after{animation:none}}
+.pie-cols{flex:1 1 560px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+.pie h3{font-family:Antonio,sans-serif;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--crema);margin-bottom:8px}
+.pie p{margin:0 0 6px;line-height:1.6;font-size:14px}
+.pie a.wa,.pie a.ig{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--mostaza);font-weight:800;text-decoration:none}
+.pie a.ig{color:var(--crema);font-weight:700}
+.legal{border-top:1px solid #2a2723;padding:16px 24px 22px;font-size:13px;color:#9d958a}
+
+
+/* Cinta en movimiento (de la opción B, ahora automática) */
+.cinta-sec{position:relative;height:560px;overflow:hidden;background:#141414}
+.cinta-sec>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cinta-velo{position:absolute;inset:0;background:linear-gradient(200deg,rgba(10,10,10,.15) 20%,rgba(10,10,10,.85) 85%)}
+.cinta{position:absolute;left:-12%;right:-12%;top:64px;transform:rotate(-6deg);background:var(--crema);padding:12px 0;box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden}
+.cinta-track{display:flex;width:max-content;animation:cinta 28s linear infinite}
+.cinta-track span{font-family:Antonio,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(34px,5vw,68px);line-height:1;letter-spacing:.01em;padding-right:.6em;white-space:nowrap}
+.cinta-track .r{color:var(--rojo)}.cinta-track .k{color:#141414}
+@keyframes cinta{to{transform:translateX(-50%)}}
+.cinta-txt{position:absolute;left:0;right:0;bottom:0;max-width:1280px;margin:0 auto;padding:0 24px 44px;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:12px;color:var(--crema)}
+.cinta-txt h2{font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(36px,5vw,72px);line-height:.95;max-width:760px}
+.cinta-txt p{margin:0;font-size:18px;line-height:1.5;max-width:480px;color:#E9E4DA}
+@media (max-width:820px){.cinta-sec{height:460px}.cinta{top:48px}}
+@media (prefers-reduced-motion:reduce){.cinta-track{animation:none}}
+
+
+/* Esta semana en el parche */
+#semana{background:var(--crema);color:var(--negro)}
+#semana .eyebrow{color:#9a6a12}
+.agenda{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.agenda article{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:250px;background:#fff;border:2px solid var(--negro)}
+.agenda .dia{align-self:flex-start;border-radius:8px;padding:4px 10px;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--negro);color:var(--mostaza)}
+.agenda h3{font-family:Antonio,sans-serif;font-size:27px;text-transform:uppercase;line-height:1.05}
+.agenda p{margin:0;line-height:1.5;color:#45403A;font-size:15px}
+.agenda a{margin-top:auto;font-weight:800}
+.agenda .a1{background:var(--negro);color:var(--crema);border-color:var(--negro)}
+.agenda .a1 p{color:var(--gris)}.agenda .a1 .dia{background:var(--verde);color:var(--negro)}
+.agenda .a4{background:var(--verde)}.agenda .a4 p{color:#1f2a10}
+@media (max-width:1100px){.agenda{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.agenda{grid-template-columns:1fr}.agenda article{min-height:0}}
+
+/* Guárdanos la mesa del parche (de la opción A) */
+#reservar{background:var(--negro);padding:110px 0}
+.rs-caja{background:var(--crema);color:var(--negro);border-radius:36px;overflow:hidden;display:flex;flex-wrap:wrap}
+.rs-izq{flex:1 1 380px;min-width:0;padding:48px 44px;display:flex;flex-direction:column;gap:20px;background:#EAE3D6;position:relative}
+.rs-izq .eyebrow{color:#9a6a12}
+.rs-izq h2{font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(32px,3.3vw,48px);line-height:.98;min-width:0}
+.rs-izq p{margin:0;font-size:17px;line-height:1.6;color:#4a443b}
+.rs-muneco{display:flex;gap:18px;align-items:flex-end}
+.rs-muneco img{width:130px;flex:none}
+.rs-nota{background:#fff;border-radius:18px;padding:14px 16px;font-size:15px;line-height:1.45;color:#4a443b;border:1.5px dashed #CFC6B5}
+.rs-nota b{color:var(--negro)}
+.rs-resumen{margin-top:auto;background:var(--negro);color:var(--crema);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.rs-resumen small{font-family:Antonio,sans-serif;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mostaza)}
+.rs-resumen .cooper{font-size:30px;line-height:1.1}
+.rs-datos{display:flex;flex-wrap:wrap;gap:8px 18px;color:#D6CFC3;font-size:15px}
+.rs-datos span{display:inline-flex;align-items:center;gap:8px}
+.rs-form{flex:1.4 1 480px;min-width:0;padding:44px;display:flex;flex-direction:column;gap:26px}
+.rs-form fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.rs-form legend,.rs-lbl{font-weight:800;font-size:15px;margin-bottom:12px;padding:0}
+.rs-lbl{margin-bottom:0}
+.fila{display:flex;flex-wrap:wrap;gap:8px}
+.dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.chipb{min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid #CFC6B5;background:#fff;color:var(--negro);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+.chipb:hover{border-color:var(--negro)}
+.chipb[aria-pressed="true"]{background:var(--negro);border-color:var(--negro);color:var(--mostaza)}
+.chipb:focus-visible,.rs-in:focus{outline:3px solid var(--mostaza);outline-offset:2px}
+.chipb.dia{flex:none;min-width:74px;min-height:84px;padding:8px 10px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.chipb.dia .t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+.chipb.dia .n{font-family:Cooper,Georgia,serif;font-size:26px;line-height:1}
+.chipb.dia .m{font-size:12px;font-weight:600;opacity:.75}
+.chipb.dia:disabled{cursor:not-allowed;background:repeating-linear-gradient(135deg,#efe9df 0 6px,#e6dfd2 6px 12px);border-color:#e0d8ca;color:#9d958a}
+.chipb.dia:disabled .m{font-weight:800;opacity:1;color:var(--rojo);font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+.pax{display:flex;align-items:center;gap:14px}
+.pax .chipb{width:48px;padding:0;font-size:22px}
+.pax output{font-family:Cooper,Georgia,serif;font-size:40px;min-width:52px;text-align:center;line-height:1}
+.rs-in{width:100%;min-height:50px;border:1.5px solid #CFC6B5;border-radius:14px;padding:0 16px;font:500 16px Inter,system-ui,sans-serif;background:#fff;color:var(--negro)}
+.rs-pie{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:20px;border-top:1.5px solid #E2D9C8}
+.rs-pie p{margin:0;font-size:14px;color:#6b6458;max-width:330px}
+.rs-pie a{font-weight:700}
+.rs-enviar{min-height:58px;font-size:17px;padding:0 28px}
+.rs-enviar[aria-disabled="true"]{background:#E2D9C8;color:#6b6458;pointer-events:none}
+@media (max-width:560px){.rs-izq,.rs-form{padding:32px 22px}.rs-muneco img{width:110px}#reservar{padding:80px 0}}
+
+
+/* Buzón del parche: formulario de opinión */
+#buzon{background:var(--mostaza);color:var(--negro)}
+.bz{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.bz-cab{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.bz-cab .eyebrow{color:var(--negro)}
+.bz-cab h2{font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(30px,4.4vw,48px);line-height:1}
+.bz-cab p{margin:0;font-size:16px;line-height:1.5;max-width:460px}
+.bz-card{background:#fff;border:2px solid var(--negro);border-radius:28px;box-shadow:8px 8px 0 var(--negro);padding:28px;display:flex;flex-direction:column;gap:26px}
+.bz-paso{display:flex;flex-direction:column;gap:12px;border:0;margin:0;padding:0;min-width:0}
+.bz-paso legend,.bz-lbl{font-weight:800;font-size:16px;padding:0;margin-bottom:12px}
+.bz-lbl{margin-bottom:0}
+.bz-paso .opc{font-weight:500;color:#6b6458}
+.sedes-bz{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sedes-bz button{min-height:48px;border-radius:14px;border:1.5px solid #CFC6B5;background:#fff;font:700 15px Inter,system-ui,sans-serif;color:var(--negro);cursor:pointer}
+.sedes-bz button[aria-pressed="true"]{background:var(--negro);border-color:var(--negro);color:var(--mostaza)}
+.estrellas{display:flex;justify-content:space-between;gap:6px}
+.estrellas button{flex:1;aspect-ratio:1/1;max-width:72px;border:0;background:none;padding:0;cursor:pointer;color:#E2D9C8;transition:transform .12s ease,color .12s ease}
+.estrellas button:hover{transform:scale(1.08)}
+.estrellas button.on{color:var(--mostaza)}
+.estrellas svg{width:100%;height:100%;filter:drop-shadow(0 2px 0 rgba(13,13,13,.25))}
+.estrellas button.on svg path{stroke:var(--negro)}
+.bz-etq{text-align:center;font-family:Antonio,sans-serif;font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;min-height:22px}
+.nps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+.nps button{min-height:46px;border-radius:12px;border:1.5px solid #CFC6B5;background:#fff;font:800 16px Inter,system-ui,sans-serif;color:var(--negro);cursor:pointer;padding:0}
+.nps button[aria-pressed="true"].bajo{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.nps button[aria-pressed="true"].medio{background:var(--mostaza);border-color:var(--negro)}
+.nps button[aria-pressed="true"].alto{background:var(--verde);border-color:var(--negro)}
+.nps-ext{display:flex;justify-content:space-between;font-size:13px;color:#6b6458;font-weight:600}
+.bz-card textarea,.bz-card input{width:100%;border:1.5px solid #CFC6B5;border-radius:14px;padding:13px 15px;font:500 16px/1.5 Inter,system-ui,sans-serif;color:var(--negro);background:#FBF8F3}
+.bz-card textarea{min-height:120px;resize:vertical}
+.bz-card input{min-height:50px}
+.bz-card :focus-visible{outline:3px solid var(--negro);outline-offset:2px}
+.bz-dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bz-dos label{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:14px}
+.bz-enviar{width:100%;min-height:58px;font-size:17px}
+.bz-enviar[aria-disabled="true"]{background:#E2D9C8;color:#6b6458;pointer-events:none}
+.bz-legal{margin:0;text-align:center;font-size:13px;color:#6b6458}
+@media (max-width:560px){
+  .bz-card{padding:22px 18px;border-radius:24px;box-shadow:6px 6px 0 var(--negro)}
+  .nps{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .bz-dos{grid-template-columns:1fr}
+}
+
+/* Barra del celular */
+.barra{display:none}
+@media (max-width:980px){
+  .menu{display:none}
+  .dos,.vibes-cab{grid-template-columns:1fr;gap:36px}
+  .bloque{padding:80px 0}
+  .galeria{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:240px}
+  .barra{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:var(--crema);border-radius:999px;padding:6px;gap:4px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .barra a{flex:1;min-height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--negro);text-decoration:none;font-size:15px;transition:background-color .2s ease}
+  .barra a.on{background:var(--mostaza);font-weight:800}
+  .barra a.b-pedir{background:var(--rojo);color:#fff;font-weight:800}
+  body{padding-bottom:84px}
+  :root{--barra:76px}
+}
+@media (max-width:560px){
+  .marca span{display:none}
+  .copas{grid-template-columns:1fr}
+  .combo{grid-template-columns:1fr}
+  .combo img{aspect-ratio:16/10;height:auto;min-height:0}
+  .combo div{padding:16px 18px}
+  .juguete{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.envivo i{animation:none}}
+.pc{position:fixed;left:14px;bottom:110px;z-index:70;width:44px;height:44px;border-radius:999px;border:0;background:rgba(20,20,20,.72);color:#fff;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+
+
+/* ------- WhatsApp flotante ------- */
+.waf{position:fixed;right:24px;bottom:24px;z-index:65;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.waf-btn{position:relative;display:flex;align-items:center;gap:10px;height:60px;padding:0 22px 0 16px;border:0;border-radius:999px;background:#25D366;color:#fff;font:800 16px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .2s ease}
+.waf-btn:hover{transform:translateY(-2px)}
+.waf-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;animation:wapulso 2.4s ease-out infinite;pointer-events:none}
+@keyframes wapulso{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+.waf-panel{background:var(--crema);color:var(--negro);border-radius:22px;padding:16px;width:250px;box-shadow:0 18px 44px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:8px}
+.waf-panel[hidden]{display:none}
+.waf-panel p{margin:0 0 4px;font-family:Cooper,Georgia,serif;font-size:19px}
+.waf-panel a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#fff;color:var(--negro);text-decoration:none;font-size:14px}
+.waf-panel a:hover{background:#25D366;color:#fff}
+.waf-panel a span{color:inherit;opacity:.7}
+@media (max-width:980px){.waf{right:14px;bottom:calc(var(--barra) + 12px)}.waf-btn{width:56px;height:56px;padding:0;justify-content:center}.waf-txt{display:none}}
+@media (prefers-reduced-motion:reduce){.waf-btn::before{animation:none}}
+
+/* ------- Antojo: video de la burger ------- */
+.antojo{background:var(--negro);padding:40px 0 20px;overflow:hidden}
+.antojo .wrap{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:24px}
+.antojo-vid{position:relative}
+.antojo video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.antojo-vid::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(90deg,var(--negro) 0,transparent 14%,transparent 86%,var(--negro) 100%),linear-gradient(180deg,var(--negro) 0,transparent 5%,transparent 80%,var(--negro) 100%)}
+.antojo-txt h2{font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(34px,4.2vw,60px);line-height:.98;margin-top:12px}
+.antojo-txt h2 span{color:var(--mostaza)}
+.antojo-txt p{margin:14px 0 0;max-width:380px;font-size:17px;line-height:1.5;color:#d6cfc3}
+@media (max-width:820px){.antojo{padding:56px 0 10px}.antojo .wrap{grid-template-columns:1fr;gap:4px}.antojo-txt{text-align:center}.antojo-txt p{margin:12px auto 0}.antojo-vid{margin:0 -24px}}
+
+/* ------- Niños: portada y mosaico ------- */
+.ninos-hero{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:21/9;background:#111;color:var(--crema)}
+.ninos-hero img{position:absolute;inset:0;width:100%;height:115%;object-fit:cover;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.ninos-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.55) 42%,rgba(10,10,10,0) 72%)}
+.ninos-hero-txt{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 clamp(24px,5vw,72px);max-width:680px}
+#ninos .ninos-hero .eyebrow{color:var(--mostaza)}
+#ninos .ninos-hero h2.titulo{font-size:clamp(34px,4.6vw,68px)}
+.ninos-hero h2 span{color:var(--mostaza)}
+.ninos-hero .lead{color:#E9E4DA}
+.ninos-gal{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:300px 300px;gap:16px;margin:16px 0 64px}
+.ninos-gal figure{position:relative;margin:0;border-radius:26px;overflow:hidden;background:#222;opacity:0;transform:translateY(60px) scale(.97);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.ninos-gal figure.vis{opacity:1;transform:none}
+.ninos-gal figure:nth-child(2){transition-delay:.1s}.ninos-gal figure:nth-child(3){transition-delay:.2s}.ninos-gal figure:nth-child(4){transition-delay:.3s}
+.ninos-gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ninos-gal figure:hover img{transform:scale(1.06)}
+.ninos-gal .n-a{grid-column:1/3;grid-row:1/3}.ninos-gal .n-a img{object-position:62% 50%}
+.ninos-gal .n-b{grid-column:3/5;grid-row:1}
+.ninos-gal .n-c{grid-column:3;grid-row:2}.ninos-gal .n-c img{object-position:50% 40%}
+.ninos-gal .n-d{grid-column:4;grid-row:2}.ninos-gal .n-d img{object-position:45% 50%}
+.ninos-gal figcaption{position:absolute;left:14px;bottom:14px;right:14px;width:fit-content;max-width:calc(100% - 28px);background:var(--mostaza);color:var(--negro);font-family:Antonio,sans-serif;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px;line-height:1.2}
+.ninos-info{grid-template-columns:1fr;gap:16px}
+.ninos-info .juguete div{flex-direction:row;align-items:center;gap:14px;padding:18px 22px}
+.ninos-info .juguete div svg{flex:none}
+.ninos-info .juguete b{font-size:17px}
+.ninos-info .juguete span{margin-left:auto;text-align:right}
+.ninos-info .combos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:980px){.ninos-info .juguete{grid-template-columns:1fr}.ninos-info .combos{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .ninos-hero{aspect-ratio:auto;min-height:520px;border-radius:24px}
+  .ninos-hero::after{background:linear-gradient(0deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.6) 50%,rgba(10,10,10,.1) 100%)}
+  .ninos-hero img{object-position:72% 50%}
+  .ninos-hero-txt{justify-content:flex-end;padding:28px 22px}
+  .ninos-gal{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:10px;margin:10px 0 44px}
+  .ninos-gal .n-a,.ninos-gal .n-b{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}
+  .ninos-gal .n-c,.ninos-gal .n-d{grid-column:auto;grid-row:auto;aspect-ratio:3/4}
+  .ninos-gal figure{border-radius:20px}
+  .ninos-gal figcaption{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.ninos-gal figure{opacity:1;transform:none;transition:none}.ninos-hero img{transform:none}}
+
+/* ------- BBC: el brindis ------- */
+#bbc{background:var(--negro)}
+.brindis{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;background:#000;padding-top:150px}
+.brindis>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.brindis::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.95) 0%,rgba(10,10,10,.6) 30%,rgba(10,10,10,0) 62%),linear-gradient(90deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 55%)}
+.br-txt{position:relative;z-index:2;width:100%;max-width:1280px;margin:0 auto;padding:0 24px 7vh;display:flex;flex-direction:column;gap:18px}
+.br-txt .eyebrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.br-live{display:inline-flex;align-items:center;gap:8px;background:var(--rojo);color:#fff;border-radius:999px;padding:5px 12px;letter-spacing:.14em}
+.br-live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:latido2 1.4s ease-in-out infinite}
+@keyframes latido2{50%{opacity:.25}}
+.br-txt .titulo{max-width:14ch;font-size:clamp(44px,min(6.4vw,10.5vh),112px);line-height:.92;text-shadow:0 8px 40px rgba(0,0,0,.45)}
+.br-txt .titulo span{color:var(--mostaza)}
+.br-fila{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.br-txt .lead{color:#E9E4DA;max-width:480px}
+.br-precios{display:flex;gap:12px}
+.br-precios div{background:rgba(250,175,64,.96);color:var(--negro);border-radius:22px;padding:14px 20px;min-width:170px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.br-precios small{display:block;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.br-precios b{font-family:Cooper,Georgia,serif;font-size:34px;line-height:1.05}
+.br-carta-btn{align-self:flex-start;font-family:Antonio,sans-serif;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--mostaza);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px}
+.grifo-fotos{display:flex;flex-direction:column;gap:20px}
+.grifo-brindis{position:relative;margin:0;border-radius:32px;overflow:hidden;aspect-ratio:3/2}
+.grifo-brindis img{width:100%;height:100%;object-fit:cover}
+.grifo-brindis figcaption{position:absolute;left:22px;bottom:20px;font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(30px,3.4vw,48px);color:var(--crema);text-shadow:0 6px 30px rgba(0,0,0,.7)}
+.grifo-carta{position:sticky;top:130px}
+.grifo{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start;padding-top:90px;padding-bottom:110px}
+.grifo-neon{position:relative;margin:0;border-radius:32px;overflow:hidden;aspect-ratio:1200/870;background:#000}
+.grifo-neon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:neon 5s ease-in-out infinite}
+@keyframes neon{0%,100%{filter:brightness(1)}48%{filter:brightness(1)}50%{filter:brightness(.55)}52%{filter:brightness(1.15)}54%{filter:brightness(.8)}56%{filter:brightness(1)}}
+.grifo-neon figcaption{position:absolute;left:20px;top:20px;display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);color:var(--crema);border-radius:999px;padding:9px 16px;font-family:Antonio,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px}
+.grifo-neon figcaption i{width:10px;height:10px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(139,197,63,.25);animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{50%{box-shadow:0 0 0 8px rgba(139,197,63,0)}}
+.grifo-carta{background:var(--negro2);border:1px solid rgba(255,255,255,.08);border-radius:32px;padding:34px 34px 30px;display:flex;flex-direction:column;gap:14px}
+.grifo-carta h3{font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(32px,3.4vw,48px);line-height:1}
+.grifo-lista{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column}
+.grifo-lista li{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px dashed rgba(243,238,230,.16)}
+.grifo-lista b{font-family:Antonio,sans-serif;font-size:24px;letter-spacing:.03em;text-transform:uppercase}
+.grifo-lista em{margin-left:auto;font-style:normal;color:var(--gris);font-size:15px}
+.vasito{position:relative;flex:none;width:26px;height:34px;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);background:linear-gradient(180deg,#fff8e8 0 18%,var(--c) 18%)}
+.grifo-lista li:hover .vasito{animation:servir .6s ease}
+@keyframes servir{0%{background:linear-gradient(180deg,#fff8e8 0 100%,var(--c) 100%)}100%{background:linear-gradient(180deg,#fff8e8 0 18%,var(--c) 18%)}}
+.grifo-precios{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto;padding-top:14px}
+.grifo-precios div{background:var(--mostaza);color:var(--negro);border-radius:20px;padding:14px 18px}
+.grifo-precios small{display:block;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.grifo-precios b{font-family:Cooper,Georgia,serif;font-size:30px}
+@media (max-width:820px){
+  .brindis{min-height:92vh;padding-top:130px}
+  .br-txt .titulo{font-size:clamp(40px,11vw,64px)}
+  .brindis>video{object-position:58% 50%}
+  .br-txt{padding-bottom:8vh}
+  .br-precios div{min-width:0;flex:1;padding:12px 16px}
+  .br-precios{width:100%}
+  .br-precios b{font-size:26px}
+  .grifo-carta{position:static}
+  .grifo-brindis{border-radius:24px}
+  .grifo{grid-template-columns:1fr;padding-top:56px;padding-bottom:80px}
+  .grifo-neon{border-radius:24px}
+  .grifo-carta{padding:26px 22px;border-radius:24px}
+  .grifo-lista b{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.grifo-neon img,.grifo-neon figcaption i{animation:none}}
+
+/* ------- Deportes: collage y programación ------- */
+.dep-top{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.dep-top .texto{display:flex;flex-direction:column;gap:22px}
+.dep-acciones{display:flex;gap:12px;flex-wrap:wrap}
+.dep-collage{position:relative;padding:0 0 70px 40px}
+.dep-collage figure{margin:0;overflow:hidden;background:#111}
+.dep-collage img{width:100%;height:100%;object-fit:cover}
+.dc-main{position:relative;border-radius:30px;aspect-ratio:3/2;box-shadow:0 30px 60px rgba(13,13,13,.25)}
+.dc-main .tablero{position:absolute;right:18px;bottom:18px;display:flex;align-items:center;gap:14px;white-space:nowrap;background:rgba(13,13,13,.88);backdrop-filter:blur(6px);border-radius:14px;padding:8px 18px;font-family:Antonio,sans-serif;font-weight:700;letter-spacing:.08em;font-size:16px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.dc-main .tablero b{font-family:Cooper,Georgia,serif;font-size:24px;color:var(--mostaza);letter-spacing:0}
+.dc-neon{position:absolute;left:0;bottom:0;width:46%;aspect-ratio:900/490;border-radius:20px;border:6px solid var(--negro);transform:rotate(-4deg);box-shadow:0 20px 40px rgba(13,13,13,.35)}
+.dc-fachada{position:absolute;right:-18px;top:-36px;width:34%;aspect-ratio:900/607;border-radius:18px;border:6px solid var(--crema);transform:rotate(5deg);box-shadow:0 20px 40px rgba(13,13,13,.3)}
+.prog{margin-top:90px;background:var(--negro);color:var(--crema);border-radius:34px;padding:40px clamp(20px,4vw,48px) 36px}
+.prog-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+#deportes .prog .eyebrow{color:var(--mostaza)}
+.prog-cab h3{font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(30px,3.4vw,48px);line-height:1;margin-top:8px}
+.prog-filtros{display:flex;gap:8px;flex-wrap:wrap}
+.prog-filtros button{font:inherit;font-weight:700;font-size:14px;border:2px solid rgba(243,238,230,.25);background:transparent;color:var(--crema);border-radius:999px;padding:9px 16px;cursor:pointer}
+.prog-filtros button.on{background:var(--mostaza);border-color:var(--mostaza);color:var(--negro)}
+.prog-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.pt{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:16px;padding:14px 16px;border-radius:18px;background:var(--negro2);border:1px solid rgba(255,255,255,.06)}
+.pt[hidden]{display:none}
+.pt[data-local]{border-color:var(--mostaza);background:linear-gradient(90deg,rgba(250,175,64,.16),var(--negro2) 70%)}
+.pt-dia{display:flex;flex-direction:column;align-items:center;line-height:1;background:var(--crema);color:var(--negro);border-radius:14px;padding:8px 0}
+.pt-dia small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.pt-dia b{font-family:Antonio,sans-serif;font-size:28px;margin:2px 0}
+.pt-comp{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:3px 8px}
+.pt-comp.col{background:#FCD116;color:#0d0d0d}
+.pt-comp.eur{background:#2D5BFF;color:#fff}
+.pt-eq{margin:6px 0 0;font-family:Antonio,sans-serif;font-weight:700;font-size:21px;letter-spacing:.02em;text-transform:uppercase;line-height:1.1}
+.pt-eq i{font-style:normal;color:var(--mostaza);font-size:15px;margin:0 4px}
+.pt-hora{text-align:right;font-weight:700;font-size:14px;color:var(--gris);display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pt-local{background:var(--mostaza);color:var(--negro);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.prog-nota{margin:20px 0 0;color:var(--gris);font-size:14px;line-height:1.5}
+.prog-cta{margin-top:18px}
+@media (max-width:980px){.dep-top{grid-template-columns:1fr;gap:40px}.prog-lista{grid-template-columns:1fr}}
+@media (max-width:560px){.dep-collage{padding:0 0 54px 14px}.dc-fachada{right:-6px;top:-24px;width:40%;border-width:4px}.dc-neon{width:54%;border-width:4px}.prog{border-radius:24px;margin-top:64px}.pt{grid-template-columns:54px 1fr;gap:12px}.pt-hora{grid-column:2;align-items:flex-start;text-align:left;flex-direction:row;flex-wrap:wrap;gap:8px}.pt-eq{font-size:18px}.pt-dia b{font-size:24px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Burger Hill, inicio"><img src="img/logo-bh.webp" alt="Burger Hill" width="46" height="46"><span>Burger Hill</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#bbc">Pola BBC</a>
+      <a href="#deportes">Deportes</a>
+      <a href="#ninos">Niños</a>
+      <a href="#vinito">Tinto</a>
+      <a href="#musica">Música</a>
+      <a href="#vibes">Burger Vibes</a>
+      <a href="#semana">Esta semana</a>
+      <a href="#reservar">Reservar</a>
+    </nav>
+    <a class="btn btn-mostaza" href="https://burgerhill.bibisoft.co/tienda/productos" target="_blank" rel="noopener">Pedir ahora</a>
+  </div>
+  <div class="sedes-estado" aria-live="polite">
+    <span class="estado" id="estPalo"><i></i><span>Palogrande</span></span>
+    <span class="estado" id="estFlo"><i></i><span>La Florida</span></span>
+  </div>
+</header>
+
+<main>
+<!-- 1 · Bienvenidos: animación de la opción D -->
+<section id="inicio" aria-label="Bienvenidos a Burger Hill">
+  <div class="escena">
+    <div aria-hidden="true" style="position:absolute;inset:0">
+      <img class="slide s1" src="img/terraza.webp" alt="" fetchpriority="high">
+      <img class="slide s2" src="img/pola-bbc.webp" alt="" loading="lazy">
+      <img class="slide s3" src="img/papas.webp" alt="" loading="lazy">
+      <div class="velo"></div>
+    </div>
+    <div class="hero" id="hero">
+      <p class="eyebrow">Bienvenidos a Burger Hill</p>
+      <h1>El parche de <span>los amigos.</span></h1>
+      <p class="lead" style="color:#E9E4DA">Smash burgers, papas cargadas y pola BBC para compartir con los panas. Sin afán y con las dos manos.</p>
+      <div class="acciones">
+        <a class="btn btn-mostaza" href="https://burgerhill.bibisoft.co/tienda/productos" target="_blank" rel="noopener">Pedir ahora</a>
+        <a class="btn btn-crema" href="#reservar">Reservar mesa</a>
+      </div>
+      <span class="pista" aria-hidden="true">Baja para darle el primer mordisco ↓</span>
+    </div>
+    <div class="circulo" id="circulo" aria-hidden="true">
+      <svg viewBox="0 0 2800 2800">
+        <defs><path id="arcpath" d="M 260 1400 A 1140 1140 0 0 1 2540 1400"/></defs>
+        <text class="arco" fill="#0d0d0d"><textPath href="#arcpath" startOffset="50%" text-anchor="middle">¡Entra a nuestro parche!</textPath></text>
+      </svg>
+    </div>
+    <div class="revela">
+      <img id="burger" src="img/burger-cut.webp" alt="Smash burger de Burger Hill con cheddar fundido, tocineta y jalapeño" width="813" height="900">
+      <div id="revTxt">
+        <h2>La casa de la burger… <span>y de los panas</span></h2>
+        <p>Carne de res con morrillo, brioche y salsas de la casa. Se hace al momento, se come en grupo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Alianza BBC: el brindis -->
+<section id="bbc" aria-labelledby="bbc-t">
+  <div class="brindis">
+    <video id="bbcVideo" src="vid/bbc-pola.mp4" poster="vid/bbc-pola-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Pola BBC sirviéndose de la jarra a los vasos"></video>
+    <div class="br-txt">
+      <p class="eyebrow"><span class="br-live"><i></i>En draft</span> Alianza Burger Hill <span class="por">×</span> BBC</p>
+      <h2 class="titulo" id="bbc-t">Pa’ que puedas brindar <span>con tu parche</span></h2>
+      <div class="br-fila">
+        <p class="lead">Pola BBC fría, servida al momento pa’ acompañar la burger. Pide tu estilo favorito y brinda con los panas.</p>
+        <div class="br-precios"><div><small>Pinta</small><b>$21.000</b></div><div><small>Jarra pa’l parche</small><b>$54.000</b></div></div>
+      </div>
+      <a class="br-carta-btn" href="#carta-polas">Ver la carta de polas ↓</a>
+    </div>
+  </div>
+  <div class="wrap grifo">
+    <div class="grifo-fotos">
+      <figure class="grifo-brindis"><img src="img/bbc-brindis.webp" alt="Grupo de amigos brindando con pola BBC bajo el aviso iluminado de Burger Hill" width="1920" height="1280" loading="lazy" decoding="async"><figcaption>¡Salud, parche!</figcaption></figure>
+      <figure class="grifo-neon"><img src="img/bbc-neon2.webp" alt="Aviso de neón de BBC con el logo de Burger Hill" width="1200" height="870" loading="lazy" decoding="async"><figcaption><i></i>En el grifo hoy</figcaption></figure>
+    </div>
+    <div class="grifo-carta" id="carta-polas">
+      <p class="eyebrow">La carta de polas</p>
+      <h3>Escoge tu estilo</h3>
+      <ul class="grifo-lista">
+        <li><span class="vasito" style="--c:#E8A631"></span><b>Cajicá Miel</b><em>Rubia con miel</em></li>
+        <li><span class="vasito" style="--c:#B4471F"></span><b>Monserrate</b><em>Roja</em></li>
+        <li><span class="vasito" style="--c:#2A1610"></span><b>Chapinero Negra</b><em>Oscura</em></li>
+        <li><span class="vasito" style="--c:#E07A86"></span><b>BBC Rosé</b><em>Rosada</em></li>
+      </ul>
+      <div class="grifo-precios"><div><small>Pinta</small><b>$21.000</b></div><div><small>Jarra pa’l parche</small><b>$54.000</b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Deportes -->
+<section id="deportes" class="bloque">
+  <div class="wrap dep-top">
+    <div class="texto">
+      <span class="envivo"><i></i>EN VIVO</span>
+      <h2 class="titulo">Deportes en vivo pa’l parche</h2>
+      <p class="lead">El partido se ve mejor con burger, pola y los panas al lado. Escoge la mesa, pide la jarra y que ruede el balón.</p>
+      <ul class="lista-check">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Los partidos en vivo, con el parche completo.</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Jarras de pola BBC pa’ celebrar cada gol.</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Entradas pa’ compartir mientras ves el juego.</li>
+      </ul>
+      <div class="dep-acciones"><a class="btn btn-negro" style="align-self:flex-start" href="https://wa.me/573053993947?text=Hola%20Burger%20Hill%2C%20%C2%BFqu%C3%A9%20partido%20van%20a%20pasar%20hoy%3F" target="_blank" rel="noopener">¿Qué partido pasan hoy?</a><a class="btn btn-borde" href="#programacion">Ver la programación ↓</a></div>
+    </div>
+    <div class="dep-collage">
+      <figure class="dc-main"><img src="img/dep-brindis.webp" alt="Parche de amigos brindando con pola BBC en una mesa de Burger Hill" width="1500" height="1000" loading="lazy" decoding="async">
+        <div class="tablero"><span>BURGER HILL</span><b>VS</b><span>TU PARCHE</span></div></figure>
+      <figure class="dc-neon"><img src="img/dep-neon.webp" alt="Neón de Burger Hill: menos dramas, más burgers" width="900" height="490" loading="lazy" decoding="async"></figure>
+      <figure class="dc-fachada"><img src="img/dep-fachada.webp" alt="Fachada de Burger Hill de noche con el aviso de BBC" width="900" height="607" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+  <div class="wrap" id="programacion">
+    <div class="prog">
+      <div class="prog-cab">
+        <div>
+          <p class="eyebrow">Programación sugerida · diciembre</p>
+          <h3>Los partidos que no te puedes perder</h3>
+        </div>
+        <div class="prog-filtros" role="tablist" aria-label="Filtrar partidos">
+          <button type="button" class="on" data-f="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-f="col" aria-pressed="false">Fútbol colombiano</button>
+          <button type="button" data-f="eur" aria-pressed="false">Ligas europeas</button>
+        </div>
+      </div>
+      <ol class="prog-lista" id="progLista">
+        <li class="pt" data-t="col"><div class="pt-dia"><small>Mar</small><b>8</b><small>dic</small></div><div class="pt-info"><span class="pt-comp col">Liga BetPlay · Cuadrangular B, última fecha</span><p class="pt-eq">Millonarios <i>vs</i> Deportivo Cali</p></div><div class="pt-hora">5:15 p. m.</div></li>
+        <li class="pt" data-t="col"><div class="pt-dia"><small>Mar</small><b>8</b><small>dic</small></div><div class="pt-info"><span class="pt-comp col">Liga BetPlay · Cuadrangular B, última fecha</span><p class="pt-eq">América de Cali <i>vs</i> Bucaramanga</p></div><div class="pt-hora">5:15 p. m.</div></li>
+        <li class="pt" data-t="eur"><div class="pt-dia"><small>Mar</small><b>8</b><small>dic</small></div><div class="pt-info"><span class="pt-comp eur">Champions League</span><p class="pt-eq">Barcelona <i>vs</i> Manchester City</p></div><div class="pt-hora">Hora por confirmar</div></li>
+        <li class="pt" data-t="eur"><div class="pt-dia"><small>Mié</small><b>9</b><small>dic</small></div><div class="pt-info"><span class="pt-comp eur">Champions League</span><p class="pt-eq">Arsenal <i>vs</i> Real Madrid</p></div><div class="pt-hora">Hora por confirmar</div></li>
+        <li class="pt" data-t="eur"><div class="pt-dia"><small>Mié</small><b>9</b><small>dic</small></div><div class="pt-info"><span class="pt-comp eur">Champions League</span><p class="pt-eq">Borussia Dortmund <i>vs</i> Inter de Milán</p></div><div class="pt-hora">Hora por confirmar</div></li>
+        <li class="pt" data-t="col"><div class="pt-dia"><small>Mié</small><b>9</b><small>dic</small></div><div class="pt-info"><span class="pt-comp col">Liga BetPlay · Cuadrangular A, última fecha</span><p class="pt-eq">Santa Fe <i>vs</i> Medellín</p></div><div class="pt-hora">7:30 p. m.</div></li>
+        <li class="pt" data-t="col" data-local="1"><div class="pt-dia"><small>Mié</small><b>9</b><small>dic</small></div><div class="pt-info"><span class="pt-comp col">Liga BetPlay · Cuadrangular A, última fecha</span><p class="pt-eq">Atlético Nacional <i>vs</i> Once Caldas</p></div><div class="pt-hora">7:30 p. m.<span class="pt-local">¡Juega el Once!</span></div></li>
+        <li class="pt" data-t="eur"><div class="pt-dia"><small>Sáb</small><b>12</b><small>dic</small></div><div class="pt-info"><span class="pt-comp eur">Premier League</span><p class="pt-eq">Manchester City <i>vs</i> Chelsea</p></div><div class="pt-hora">Hora por confirmar</div></li>
+        <li class="pt" data-t="col"><div class="pt-dia"><small>Dom</small><b>13</b><small>dic</small></div><div class="pt-info"><span class="pt-comp col">Liga BetPlay · Gran final, ida</span><p class="pt-eq">Finalista A <i>vs</i> Finalista B</p></div><div class="pt-hora">Hora por confirmar</div></li>
+        <li class="pt" data-t="col"><div class="pt-dia"><small>Mié</small><b>16</b><small>dic</small></div><div class="pt-info"><span class="pt-comp col">Liga BetPlay · Gran final, vuelta</span><p class="pt-eq">Finalista B <i>vs</i> Finalista A</p></div><div class="pt-hora">Hora por confirmar</div></li>
+        <li class="pt" data-t="col" data-local="1"><div class="pt-dia"><small>Sáb</small><b>19</b><small>dic</small></div><div class="pt-info"><span class="pt-comp col">Copa Colombia · Final, ida</span><p class="pt-eq">América de Cali <i>vs</i> Once Caldas</p></div><div class="pt-hora">Hora por confirmar<span class="pt-local">¡Juega el Once!</span></div></li>
+        <li class="pt" data-t="eur"><div class="pt-dia"><small>Sáb</small><b>19</b><small>dic</small></div><div class="pt-info"><span class="pt-comp eur">Premier League</span><p class="pt-eq">Liverpool <i>vs</i> Tottenham</p></div><div class="pt-hora">Hora por confirmar</div></li>
+        <li class="pt" data-t="eur"><div class="pt-dia"><small>Sáb</small><b>19</b><small>dic</small></div><div class="pt-info"><span class="pt-comp eur">Serie A</span><p class="pt-eq">Roma <i>vs</i> Juventus</p></div><div class="pt-hora">Hora por confirmar</div></li>
+        <li class="pt" data-t="eur"><div class="pt-dia"><small>Dom</small><b>20</b><small>dic</small></div><div class="pt-info"><span class="pt-comp eur">Premier League</span><p class="pt-eq">Arsenal <i>vs</i> Manchester United</p></div><div class="pt-hora">Hora por confirmar</div></li>
+        <li class="pt" data-t="col" data-local="1"><div class="pt-dia"><small>Mar</small><b>22</b><small>dic</small></div><div class="pt-info"><span class="pt-comp col">Copa Colombia · Final, vuelta</span><p class="pt-eq">Once Caldas <i>vs</i> América de Cali</p></div><div class="pt-hora">Hora por confirmar<span class="pt-local">¡Juega el Once!</span></div></li>
+        <li class="pt" data-t="eur"><div class="pt-dia"><small>Mar</small><b>22</b><small>dic</small></div><div class="pt-info"><span class="pt-comp eur">Supercopa de Italia</span><p class="pt-eq">Inter de Milán <i>vs</i> Lazio</p></div><div class="pt-hora">Hora por confirmar</div></li>
+        <li class="pt" data-t="eur"><div class="pt-dia"><small>Sáb</small><b>26</b><small>dic</small></div><div class="pt-info"><span class="pt-comp eur">Premier League · Boxing Day</span><p class="pt-eq">Newcastle <i>vs</i> Manchester City</p></div><div class="pt-hora">Hora por confirmar</div></li>
+      </ol>
+      <p class="prog-nota">Horarios en hora de Colombia. Las fechas de las finales y los horarios de Europa están por confirmar; revisa antes de venir. Viernes y sábados la mesa es por orden de llegada.</p>
+      <a class="btn btn-mostaza prog-cta" href="#reservar">Reserva tu mesa pa’l partido</a>
+    </div>
+  </div>
+</section>
+
+<!-- Antojo: video de la burger recién hecha -->
+<section id="antojo" class="antojo" aria-label="Burger recién salida de la plancha">
+  <div class="wrap">
+    <div class="antojo-vid"><video id="avVideo" src="vid/burger.mp4" poster="vid/burger-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Smash burger con cheddar fundido, tocineta y humo saliendo"></video></div>
+    <div class="antojo-txt">
+      <p class="eyebrow">Recién salida de la plancha</p>
+      <h2>Humeante, jugosa <span>y pa’l parche</span></h2>
+      <p>Carne de res con morrillo, brioche y salsas de la casa. Hecha al momento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Niños -->
+<section id="ninos" class="bloque">
+  <div class="wrap">
+    <div class="ninos-hero" id="ninosHero">
+      <img src="img/ninos-futbolin.webp" alt="Papá e hija jugando futbolín en Burger Hill" width="1800" height="771" loading="lazy" decoding="async">
+      <div class="ninos-hero-txt">
+        <p class="eyebrow">Plan en familia</p>
+        <h2 class="titulo">Entretenimiento pa’ tus hijos, <span>pa’ que comas tranquilo</span></h2>
+        <p class="lead">Mientras ellos se divierten, tú disfrutas tu burger sin afán. Y también tienen su propio menú.</p>
+      </div>
+    </div>
+    <div class="ninos-gal" id="ninosGal">
+      <figure class="n-a"><img src="img/ninos-nina.webp" alt="Niña feliz jugando futbolín" width="1300" height="867" loading="lazy" decoding="async"><figcaption>Futbolín pa’ los cracks</figcaption></figure>
+      <figure class="n-b"><img src="img/ninos-peluches.webp" alt="Niña jugando en la máquina de peluches" width="1300" height="867" loading="lazy" decoding="async"><figcaption>Máquina de peluches</figcaption></figure>
+      <figure class="n-c"><img src="img/ninos-dibujo.webp" alt="Niño dibujando en el tablero de Burger Hill" width="900" height="1350" loading="lazy" decoding="async"><figcaption>Zona de dibujo</figcaption></figure>
+      <figure class="n-d"><img src="img/ninos-tablero.webp" alt="Dibujo infantil: la amistad se conquista con una burger" width="1200" height="800" loading="lazy" decoding="async"><figcaption>La amistad se conquista con una burger</figcaption></figure>
+    </div>
+    <div class="dos ninos-info">
+      <div class="juguete">
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FAAF40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M15.5 12h.01M18 14h.01"/></svg><b>Zona de juegos</b><span>Futbolín, peluches y dibujo</span></div>
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FAAF40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg><b>Diversión segura</b><span>Cerca de tu mesa</span></div>
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FAAF40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM12 3v4M8 5l1 2M16 5l-1 2"/></svg><b>Menú infantil</b><span>Con jugo incluido</span></div>
+      </div>
+      <div class="combos">
+      <article class="combo">
+        <img src="img/burger-queso.webp" alt="Hamburguesa de queso y tocineta" loading="lazy">
+        <div><span class="tag">Menú infantil</span><h3>Combo de Campeones</h3><p>Hamburguesa de 90 g de queso y tocineta, papas y jugo Del Valle.</p><b>$29.000</b></div>
+      </article>
+      <article class="combo">
+        <img src="img/nuggets.webp" alt="Nuggets de pollo en panko con papas" loading="lazy">
+        <div><span class="tag">Menú infantil</span><h3>Combo Súper Héroe</h3><p>Nuggets de pollo en panko, papas y jugo Del Valle.</p><b>$29.000</b></div>
+      </article>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Tinto de verano -->
+<section id="vinito" class="bloque">
+  <div class="wrap tv">
+    <div class="tv-fondo" aria-hidden="true">chisme</div>
+    <div class="tv-txt">
+      <p class="eyebrow">Pa’ la tertulia</p>
+      <h2 class="titulo">Tinto de verano <span>pa’ tirar chismecito</span></h2>
+      <p class="lead">Bien frío, con harto hielo y servido en copa. Porque no todo es pola: pide la jarra, siéntate con calma y ponte al día con tu parche.</p>
+      <div class="tv-carta">
+        <ul>
+          <li class="estrella"><span class="copita" aria-hidden="true"></span><div><b>Tinto de verano · jarra</b><small>La del chisme largo, pa’ compartir</small></div><strong>$80.000</strong></li>
+          <li><span class="copita" aria-hidden="true"></span><div><b>Copa de vino</b><small>Por copa</small></div><strong>$25.000</strong></li>
+          <li><span class="copita" style="--c:#e9d9a8" aria-hidden="true"></span><div><b>Botella blanco o tinto</b><small>750 ml</small></div><strong>$130.000</strong></li>
+          <li><span class="copita" style="--c:#e07a86" aria-hidden="true"></span><div><b>Soda de vino</b><small>Refrescante</small></div><strong>$22.000</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tv-media">
+      <div class="tv-marco"><video id="tvVideo" src="vid/tinto.mp4" poster="vid/tinto-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Copa de tinto de verano con hielo, bien fría"></video></div>
+      <div class="tv-sello" aria-hidden="true">
+        <svg viewBox="0 0 150 150"><defs><path id="tvCirc" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text><textPath href="#tvCirc">Tinto de verano · bien frío · pa’ la mesa ·</textPath></text></svg>
+        <b>Pa’l<br>chisme</b>
+      </div>
+      <span class="tv-tag"><i></i>Con harto hielo</span>
+    </div>
+  </div>
+</section>
+
+<!-- Música pa' parchar -->
+<section id="musica" class="bloque">
+  <div class="wrap dos">
+    <div class="texto">
+      <div class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="eyebrow">La playlist de Burger Hill</p>
+      <h2 class="titulo">Música pa’ parchar</h2>
+      <p class="lead" style="color:#d6cfc3">La música que suena en el parche, pa’ que la pongas en tu casa, en el carro o mientras llegas por tu burger.</p>
+      <a class="btn btn-spotify" style="align-self:flex-start" href="https://open.spotify.com/playlist/2N3TcBGv68kn4mpygZSi5f" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        Escuchar en Spotify
+      </a>
+    </div>
+    <div class="lista">
+      <a class="playlist" href="https://open.spotify.com/playlist/2N3TcBGv68kn4mpygZSi5f" target="_blank" rel="noopener" aria-label="Abrir la playlist BURGER HILL en Spotify">
+        <div class="portada"><img src="img/logo-bh.webp" alt="" width="200" height="200"></div>
+        <div class="datos">
+          <small>Playlist pública · Spotify</small>
+          <strong>BURGER HILL</strong>
+          <span>Juliana Orozco · 77 canciones</span>
+          <span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        </div>
+      </a>
+      <div class="pistas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Burger Vibes -->
+<section id="vibes">
+  <div class="franja" aria-hidden="true"></div>
+  <div class="bloque">
+    <div class="wrap">
+      <div class="vibes-cab">
+        <div class="texto">
+          <img src="img/vibes-logo.webp" alt="Burger Vibes Festival" width="1400" height="922" loading="lazy" style="width:min(460px,100%)">
+          <p class="eyebrow" style="color:var(--lima)">Festival Burger Vibes · octubre 2026</p>
+          <div class="pilares"><span>Música</span><span>Burgers</span><span>Pola</span><span>Postres</span></div>
+          <p class="lead" style="color:#d6cfc3">El festival de hamburguesas de Manizales que armó Burger Hill. Así se vivió la primera edición: ¡nos vemos en la próxima!</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a class="btn" style="background:var(--rosa);color:var(--negro)" href="https://wa.me/573053993947?text=Hola%20Burger%20Hill%2C%20quiero%20ser%20patrocinador%20del%20Festival%20Burger%20Vibes.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20participar%3F" target="_blank" rel="noopener">Quiero ser patrocinador <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn" style="background:var(--lima);color:var(--negro)" href="https://www.instagram.com/burgervibes.mzl/" target="_blank" rel="noopener">Sigue a @burgervibes.mzl</a>
+          </div>
+        </div>
+        <img src="img/vibes-mascota.webp" alt="Mascota de Burger Vibes: una burger con gorra, gafas y grabadora" width="609" height="356" loading="lazy" style="width:100%;max-width:520px;justify-self:center">
+      </div>
+      <div class="galeria">
+        <figure class="g1"><img src="img/vibes-burger.webp" alt="Asistente sonriendo con su burger en Burger Vibes" loading="lazy"></figure>
+        <figure class="g2"><img src="img/vibes-comiendo.webp" alt="Pareja comiendo burger y papas en el festival" loading="lazy"></figure>
+        <figure class="g3"><img src="img/vibes-pareja.webp" alt="Pareja con gorras de Burger Vibes junto al mural Vibes" loading="lazy"></figure>
+        <figure class="g4"><img src="img/vibes-noche.webp" alt="El festival de noche con banderines y luces" loading="lazy" style="object-position:50% 70%"></figure>
+        <figure class="g5"><img src="img/vibes-tarima.webp" alt="Niña en hombros frente a la tarima de Burger Vibes" loading="lazy" style="object-position:50% 30%"></figure>
+        <figure class="g6"><img src="img/vibes-ninos.webp" alt="Niños jugando futbolín en el festival" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Esta semana en el parche -->
+<section id="semana" class="bloque">
+  <div class="wrap">
+    <p class="eyebrow">Agenda</p>
+    <h2 class="titulo">Esta semana en el parche</h2>
+    <div class="agenda">
+      <article class="a1">
+        <span class="dia">En pantalla</span>
+        <h3>Partidos con los panas</h3>
+        <p>Fútbol en vivo, jarra BBC y entradas pa’ la mesa. Liga BetPlay, Copa Colombia y lo mejor de Europa.</p>
+        <a href="#programacion" style="color:var(--mostaza)">Ver la programación →</a>
+      </article>
+      <article>
+        <span class="dia" style="background:var(--rojo);color:#fff">Edición limitada</span>
+        <h3>Drops por sede</h3>
+        <p>La última: 50 burgers de Halloween, solo en La Florida. Sigue la próxima en Instagram.</p>
+        <a href="https://www.instagram.com/burgerhillmanizales/" target="_blank" rel="noopener">Ver en Instagram →</a>
+      </article>
+      <article>
+        <span class="dia">Celebra aquí</span>
+        <h3>Cumpleaños y empresas</h3>
+        <p>Mesa pa’l parche grande, jarras y burgers pa’ todos. Más de 20 personas: lo cotizamos.</p>
+        <a href="https://wa.me/573053993947?text=Hola%2C%20quiero%20cotizar%20un%20evento%20en%20Burger%20Hill" target="_blank" rel="noopener">Cotizar evento →</a>
+      </article>
+      <article class="a4">
+        <span class="dia">Pet friendly</span>
+        <h3>Tu doggy también es parte</h3>
+        <p>Trae a tu perro: el parche es de todos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Guárdanos la mesa del parche -->
+<section id="reservar" aria-labelledby="reservar-t">
+  <div class="wrap">
+    <div class="rs-caja">
+      <div class="rs-izq">
+        <p class="eyebrow">Reserva tu mesa</p>
+        <div class="rs-muneco">
+          <img src="img/muneco.webp" alt="" aria-hidden="true" width="490" height="700" loading="lazy">
+          <h2 id="reservar-t">Guárdanos la mesa del parche</h2>
+        </div>
+        <p>Elige sede, día, hora y cuántos son. Te enviamos la solicitud por WhatsApp y la sede te confirma.</p>
+        <div class="rs-nota"><b>Viernes y sábados no recibimos reservas.</b> Esos días la mesa es por orden de llegada.</div>
+        <div class="rs-resumen" aria-live="polite">
+          <small>Tu reserva</small>
+          <div class="cooper" id="rsDia">—</div>
+          <div class="rs-datos">
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="rsHoraTxt">Elige una hora</span></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg><span id="rsPaxTxt">2 personas</span></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="rsSedeTxt">Palogrande</span></span>
+          </div>
+        </div>
+      </div>
+      <form class="rs-form" id="rsForm" aria-label="Reservar mesa">
+        <fieldset>
+          <legend>1 · Sede</legend>
+          <div class="fila" id="rsSedes"></div>
+        </fieldset>
+        <fieldset>
+          <legend>2 · Día</legend>
+          <div class="dias" id="rsDias"></div>
+        </fieldset>
+        <fieldset>
+          <legend>3 · Hora</legend>
+          <div class="horas" id="rsHoras"></div>
+          <p id="rsSinHoras" hidden style="margin:0;color:#4a443b">Ya no quedan horas hoy. Elige otro día.</p>
+        </fieldset>
+        <div style="display:flex;flex-wrap:wrap;gap:26px 40px;align-items:flex-start">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <span class="rs-lbl" id="rs-pax">4 · Personas</span>
+            <div class="pax" role="group" aria-labelledby="rs-pax">
+              <button type="button" class="chipb" id="rsMenos" aria-label="Una persona menos">−</button>
+              <output id="rsPax" aria-live="polite">2</output>
+              <button type="button" class="chipb" id="rsMas" aria-label="Una persona más">+</button>
+            </div>
+          </div>
+          <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:12px">
+            <span class="rs-lbl">Ocasión <span style="font-weight:500;color:#6b6458">(opcional)</span></span>
+            <div class="fila" id="rsOcas"></div>
+          </div>
+        </div>
+        <label class="rs-lbl" style="display:flex;flex-direction:column;gap:8px">5 · ¿A nombre de quién?
+          <input class="rs-in" id="rsNombre" type="text" autocomplete="name" placeholder="Tu nombre">
+        </label>
+        <div class="rs-pie">
+          <p>Más de 20 personas o evento privado: <a href="https://wa.me/573053993947?text=Hola%2C%20quiero%20cotizar%20un%20evento%20en%20Burger%20Hill" target="_blank" rel="noopener">cotízalo aquí</a>.</p>
+          <a class="btn btn-negro rs-enviar" id="rsEnviar" href="#" target="_blank" rel="noopener" aria-disabled="true">Elige una hora</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Buzón del parche -->
+<section id="buzon" class="bloque" aria-labelledby="buzon-t">
+  <div class="wrap">
+    <div class="bz">
+      <div class="bz-cab">
+        <p class="eyebrow">Buzón del parche</p>
+        <h2 id="buzon-t">Esto lo hacemos pa’ seguir mejorando este parche de amigos</h2>
+        <p>Cuéntanos cómo te fue. Toma menos de un minuto.</p>
+      </div>
+      <form class="bz-card" id="bzForm" aria-label="Califica tu visita a Burger Hill">
+        <fieldset class="bz-paso">
+          <legend>¿En qué sede estuviste?</legend>
+          <div class="sedes-bz" id="bzSedes">
+            <button type="button" data-s="palo" aria-pressed="true">Palogrande</button>
+            <button type="button" data-s="flo" aria-pressed="false">La Florida</button>
+          </div>
+        </fieldset>
+        <fieldset class="bz-paso">
+          <legend>¿Cómo calificas tu visita?</legend>
+          <div class="estrellas" id="bzEstrellas"><button type="button" data-v="1" aria-label="1 de 5 estrellas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor" stroke="#CFC6B5" stroke-width="1.2" stroke-linejoin="round"/></svg></button><button type="button" data-v="2" aria-label="2 de 5 estrellas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor" stroke="#CFC6B5" stroke-width="1.2" stroke-linejoin="round"/></svg></button><button type="button" data-v="3" aria-label="3 de 5 estrellas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor" stroke="#CFC6B5" stroke-width="1.2" stroke-linejoin="round"/></svg></button><button type="button" data-v="4" aria-label="4 de 5 estrellas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor" stroke="#CFC6B5" stroke-width="1.2" stroke-linejoin="round"/></svg></button><button type="button" data-v="5" aria-label="5 de 5 estrellas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor" stroke="#CFC6B5" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
+          <div class="bz-etq" id="bzEtq" aria-live="polite">Toca las estrellas</div>
+        </fieldset>
+        <fieldset class="bz-paso">
+          <legend>¿Nos recomendarías con tus panas?</legend>
+          <div class="nps" id="bzNps"><button type="button" data-v="0" class="bajo" aria-pressed="false">0</button><button type="button" data-v="1" class="bajo" aria-pressed="false">1</button><button type="button" data-v="2" class="bajo" aria-pressed="false">2</button><button type="button" data-v="3" class="bajo" aria-pressed="false">3</button><button type="button" data-v="4" class="bajo" aria-pressed="false">4</button><button type="button" data-v="5" class="bajo" aria-pressed="false">5</button><button type="button" data-v="6" class="bajo" aria-pressed="false">6</button><button type="button" data-v="7" class="medio" aria-pressed="false">7</button><button type="button" data-v="8" class="medio" aria-pressed="false">8</button><button type="button" data-v="9" class="alto" aria-pressed="false">9</button><button type="button" data-v="10" class="alto" aria-pressed="false">10</button></div>
+          <div class="nps-ext"><span>0 · Nada probable</span><span>10 · Fijo que sí</span></div>
+        </fieldset>
+        <label class="bz-paso"><span class="bz-lbl">Cuéntanos más <span class="opc">(opcional)</span></span>
+          <textarea id="bzComentario" placeholder="Lo que más te gustó y lo que podemos mejorar…"></textarea>
+        </label>
+        <div class="bz-dos">
+          <label><span>Tu nombre <span class="opc" style="font-weight:500;color:#6b6458">(opcional)</span></span><input id="bzNombre" type="text" autocomplete="name" placeholder="¿Cómo te llamas?"></label>
+          <label><span>Contacto <span class="opc" style="font-weight:500;color:#6b6458">(opcional)</span></span><input id="bzContacto" type="text" autocomplete="tel" inputmode="email" placeholder="Celular o correo"></label>
+        </div>
+        <a class="btn btn-negro bz-enviar" id="bzEnviar" href="#" target="_blank" rel="noopener" aria-disabled="true">Califica para enviar</a>
+        <p class="bz-legal">Tu opinión llega por WhatsApp a la sede que elegiste.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Aliados -->
+<section id="aliados" class="bloque">
+  <div class="wrap">
+    <p class="eyebrow">Gracias, parceros</p>
+    <h2 class="titulo">Nuestros amigos aliados</h2>
+    <div class="carrusel" role="region" aria-label="Logos de nuestros aliados">
+      <div class="pista-logos">
+      <figure><img src="img/logo-angus.webp" alt="Angus Azul" loading="lazy"></figure>
+      <figure><img src="img/logo-bbc.webp" alt="BBC, Bogotá Beer Company" loading="lazy"></figure>
+      <figure><img src="img/logo-ronviejo.webp" alt="Ron Viejo de Caldas" loading="lazy"></figure>
+      <figure><img src="img/logo-aleluya.webp" alt="Aleluya Alimentos" loading="lazy"></figure>
+      <figure><img src="img/logo-guali.webp" alt="Güalí, agua consciente" loading="lazy"></figure>
+      <figure><img src="img/logo-bakaria.webp" alt="Bakaria, panadería gourmet" loading="lazy"></figure>
+      <figure class="oscuro" style="background:#181818;border-color:#181818"><img src="img/logo-atlantic.webp" alt="Atlantic" loading="lazy"></figure>
+      <figure><img src="img/logo-mercaldas.webp" alt="Mercaldas" loading="lazy"></figure>
+      <figure><img src="img/logo-smoothberry.webp" alt="Smoothberry" loading="lazy"></figure>
+      <figure><img src="img/logo-colanta.webp" alt="Colanta" loading="lazy"></figure>
+      <figure><img src="img/logo-helppo.webp" alt="Helppo, productos alimenticios" loading="lazy"></figure>
+      <figure><img src="img/logo-vinosdelrio.webp" alt="Vinos del Río" loading="lazy"></figure>
+      <figure class="oscuro"><img src="img/logo-nativos.webp" alt="Nativos Foodservice" loading="lazy"></figure>
+      <!-- copia para que el carrusel no se corte -->
+      <figure aria-hidden="true"><img src="img/logo-angus.webp" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/logo-bbc.webp" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/logo-ronviejo.webp" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/logo-aleluya.webp" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/logo-guali.webp" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/logo-bakaria.webp" alt="" loading="lazy"></figure>
+      <figure class="oscuro" aria-hidden="true" style="background:#181818;border-color:#181818"><img src="img/logo-atlantic.webp" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/logo-mercaldas.webp" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/logo-smoothberry.webp" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/logo-colanta.webp" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/logo-helppo.webp" alt="" loading="lazy"></figure>
+      <figure aria-hidden="true"><img src="img/logo-vinosdelrio.webp" alt="" loading="lazy"></figure>
+      <figure class="oscuro" aria-hidden="true"><img src="img/logo-nativos.webp" alt="" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="pedir">
+  <div class="wrap pie">
+    <div class="pie-marca">
+      <div class="rodar"><img src="img/logo-bh.webp" alt="Burger Hill" width="116" height="116" loading="lazy"></div>
+      <span class="cooper" style="font-size:22px;color:var(--mostaza)">¡El parche de los amigos!</span>
+    </div>
+    <div class="pie-cols">
+      <div>
+        <h3>Palogrande</h3>
+        <p>Cl. 63 #23c-68 · Terraza</p>
+        <p>Lun–jue 4:00–9:30 p. m. · Vie–sáb 12:00–10:30 p. m. · Dom 12:00–9:30 p. m.</p>
+        <a class="wa" href="https://wa.me/573053993947" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>WhatsApp 305 399 3947</a>
+      </div>
+      <div>
+        <h3>La Florida</h3>
+        <p>Cl. 71 #1-90, Mall Florida · Villamaría</p>
+        <p>Lun–mar 4:00–9:30 p. m. · Mié–jue 12:00–9:30 p. m. · Vie–sáb 12:00–10:30 p. m. · Dom 12:00–9:30 p. m.</p>
+        <a class="wa" href="https://wa.me/573123588258" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>WhatsApp 312 358 8258</a>
+      </div>
+      <div>
+        <h3>Síguenos</h3>
+        <a class="ig" href="https://www.instagram.com/burgerhillmanizales/" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>@burgerhillmanizales</a>
+        <a class="ig" href="https://www.instagram.com/burgervibes.mzl/" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>@burgervibes.mzl</a>
+      </div>
+    </div>
+  </div>
+  <div class="legal">Burger Hill · Manizales, Caldas · Precios de la carta Palogrande 2026</div>
+</footer>
+
+<nav class="barra" aria-label="Accesos rápidos">
+  <a href="#bbc" data-z="bbc">Pola</a>
+  <a href="#vibes" data-z="vibes">Vibes</a>
+  <a href="#reservar" data-z="reservar">Reservar</a>
+  <a class="b-pedir" href="https://burgerhill.bibisoft.co/tienda/productos" target="_blank" rel="noopener">Pedir</a>
+</nav>
+
+
+<div class="waf" id="waf">
+  <div class="waf-panel" id="wafPanel" role="dialog" aria-label="Escríbenos por WhatsApp" hidden>
+    <p>¿A qué sede le escribes?</p>
+    <a href="https://wa.me/573053993947?text=Hola%20Burger%20Hill%20Palogrande%2C%20tengo%20una%20pregunta" target="_blank" rel="noopener"><b>Palogrande</b><span>305 399 3947</span></a>
+    <a href="https://wa.me/573123588258?text=Hola%20Burger%20Hill%20La%20Florida%2C%20tengo%20una%20pregunta" target="_blank" rel="noopener"><b>La Florida</b><span>312 358 8258</span></a>
+  </div>
+  <button class="waf-btn" id="wafBtn" type="button" aria-expanded="false" aria-controls="wafPanel" aria-label="Escríbenos por WhatsApp"><svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg><span class="waf-txt">Escríbenos</span></button>
+</div>
+<button class="pc" id="pc" type="button" aria-label="Ver en pantalla completa" title="Pantalla completa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+
+<script>
+(function () {
+  var c = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { return 1 - Math.pow(1 - x, 3); };
+  var sec = document.getElementById('inicio'), hero = document.getElementById('hero'), circ = document.getElementById('circulo');
+  var burger = document.getElementById('burger'), txt = document.getElementById('revTxt'), top = document.querySelector('.top');
+  var raf = 0;
+  function animar() {
+    raf = 0;
+    var r = sec.getBoundingClientRect(), stage = Math.min(window.innerHeight, 860);
+    var p = c(-r.top / Math.max(1, r.height - stage));
+    var a = p < 0.45 ? 0.55 * ease(c(p / 0.45)) : 0.55 + 0.45 * ease(c((p - 0.45) / 0.3));
+    circ.style.transform = 'scale(' + a.toFixed(4) + ') rotate(' + (-14 + 14 * a).toFixed(2) + 'deg)';
+    hero.style.opacity = 1 - c(p / 0.45);
+    hero.style.transform = 'translateY(' + (-60 * c(p / 0.45)) + 'px)';
+    var b = ease(c((p - 0.4) / 0.4));
+    burger.style.opacity = c(b * 1.4);
+    burger.style.transform = 'translateY(' + ((1 - b) * 70) + 'vh) scale(' + (0.8 + 0.2 * b) + ') rotate(' + (-12 + 12 * b) + 'deg)';
+    var t = c((p - 0.72) / 0.22);
+    txt.style.opacity = t; txt.style.transform = 'translateY(' + ((1 - t) * 30) + 'px)';
+    top.classList.toggle('claro', p > 0.55 && r.bottom > 70);
+  }
+  function pedir() { if (!raf) raf = requestAnimationFrame(animar); }
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  animar();
+
+  // Estado en vivo de las dos sedes (fijo en el encabezado)
+  var HOR = {
+    estPalo: { n: 'Palogrande', h: function (wd) { return wd >= 1 && wd <= 4 ? [960, 1290] : (wd === 5 || wd === 6 ? [720, 1350] : [720, 1290]); } },
+    estFlo: { n: 'La Florida', h: function (wd) { return wd === 1 || wd === 2 ? [960, 1290] : (wd === 5 || wd === 6 ? [720, 1350] : [720, 1290]); } }
+  };
+  var f = function (x) { var hh = Math.floor(x / 60), mm = String(x % 60).padStart(2, '0'); return (hh > 12 ? hh - 12 : hh) + ':' + mm + (hh >= 12 ? ' p. m.' : ' a. m.'); };
+  function estados() {
+    var d = new Date(), wd = d.getDay(), m = d.getHours() * 60 + d.getMinutes();
+    Object.keys(HOR).forEach(function (id) {
+      var s = HOR[id], h = s.h(wd), abierto = m >= h[0] && m < h[1], txt;
+      if (abierto) txt = s.n + ' abierto hasta las ' + f(h[1]);
+      else if (m < h[0]) txt = s.n + ' abre hoy a las ' + f(h[0]);
+      else txt = s.n + ' abre mañana a las ' + f(s.h((wd + 1) % 7)[0]);
+      var el = document.getElementById(id);
+      el.querySelector('span').textContent = txt;
+      el.querySelector('i').style.background = abierto ? '#8BC53F' : '#EC1C24';
+    });
+  }
+  estados(); setInterval(estados, 60000);
+
+  // Menú y barra del celular según la sección visible
+  var zonas = ['bbc', 'deportes', 'ninos', 'vinito', 'musica', 'vibes', 'semana', 'reservar', 'buzon', 'aliados', 'pedir'];
+  var menu = document.querySelectorAll('.menu a'), barra = document.querySelectorAll('.barra a');
+  var bloqueo = 0;
+  function spy() {
+    if (Date.now() < bloqueo) return;
+    var y = window.innerHeight * 0.4, z = '';
+    zonas.forEach(function (id) { var el = document.getElementById(id); var r = el.getBoundingClientRect(); if (r.top <= y && r.bottom > y) z = id; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) z = 'pedir';
+    menu.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + z); });
+    var zb = z === 'bbc' || z === 'deportes' ? 'bbc' : (z === 'vibes' || z === 'semana' ? 'vibes' : (z === 'reservar' ? 'reservar' : (z === 'pedir' ? 'pedir' : '')));
+    barra.forEach(function (a) { a.classList.toggle('on', a.dataset.z === zb); });
+  }
+  window.addEventListener('scroll', function () { requestAnimationFrame(spy); }, { passive: true });
+  barra.forEach(function (a) { a.addEventListener('click', function () { bloqueo = Date.now() + 900; barra.forEach(function (x) { x.classList.toggle('on', x === a); }); }); });
+  spy();
+
+  // ===== Reserva de mesa (viernes y sábados bloqueados) =====
+  var DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  var DIAS_L = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var MESES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var SEDES = {
+    palo: { n: 'Palogrande', wa: '573053993947', h: function (wd) { return wd >= 1 && wd <= 4 ? [960, 1290] : [720, 1290]; } },
+    flo: { n: 'La Florida', wa: '573123588258', h: function (wd) { return wd === 1 || wd === 2 ? [960, 1290] : [720, 1290]; } }
+  };
+  var OCAS = ['Cumpleaños', 'Partido', 'Aniversario', 'Solo panas'];
+  var bloqueado = function (wd) { return wd === 5 || wd === 6; };
+  var base = new Date(); base.setHours(0, 0, 0, 0);
+  var dia = function (i) { var x = new Date(base); x.setDate(base.getDate() + i); return x; };
+  var t12 = function (x) { var hh = Math.floor(x / 60), mm = String(x % 60).padStart(2, '0'); return (hh > 12 ? hh - 12 : (hh === 0 ? 12 : hh)) + ':' + mm + (hh >= 12 ? ' p. m.' : ' a. m.'); };
+  var horasDe = function (sede, i) {
+    var x = dia(i), hz = SEDES[sede].h(x.getDay()), out = [];
+    var ahora = new Date(), min = i === 0 ? ahora.getHours() * 60 + ahora.getMinutes() + 60 : 0;
+    for (var t = hz[0]; t <= hz[1] - 60; t += 30) if (t >= min) out.push(t);
+    return out;
+  };
+  var rs = { sede: 'palo', dia: -1, hora: null, pax: 2, ocasion: '' };
+  for (var i = 0; i < 14; i++) { if (!bloqueado(dia(i).getDay()) && horasDe('palo', i).length) { rs.dia = i; break; } }
+  var $ = function (id) { return document.getElementById(id); };
+  function chip(txt, on, fn, extra) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chipb' + (extra || '');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.innerHTML = txt; b.addEventListener('click', fn); return b;
+  }
+  function pintar() {
+    var cont = $('rsSedes'); cont.innerHTML = '';
+    Object.keys(SEDES).forEach(function (k) { cont.appendChild(chip(SEDES[k].n, k === rs.sede, function () { rs.sede = k; rs.hora = null; pintar(); })); });
+    cont = $('rsDias'); var sl = cont.scrollLeft; cont.innerHTML = '';
+    for (var i = 0; i < 14; i++) (function (i) {
+      var x = dia(i), wd = x.getDay(), off = bloqueado(wd);
+      var top = i === 0 ? 'Hoy' : (i === 1 ? 'Mañana' : DIAS[wd]);
+      var b = chip('<span class="t">' + top + '</span><span class="n">' + x.getDate() + '</span><span class="m">' + (off ? 'Sin reservas' : MESES[x.getMonth()]) + '</span>', i === rs.dia, function () { rs.dia = i; rs.hora = null; pintar(); }, ' dia');
+      b.setAttribute('aria-label', DIAS_L[wd] + ' ' + x.getDate() + ' de ' + MESES_L[x.getMonth()] + (off ? ': no se reciben reservas' : ''));
+      if (off) { b.disabled = true; b.title = 'Viernes y sábados no recibimos reservas'; }
+      cont.appendChild(b);
+    })(i);
+    cont.scrollLeft = sl;
+    var hs = rs.dia >= 0 ? horasDe(rs.sede, rs.dia) : [];
+    if (hs.indexOf(rs.hora) < 0) rs.hora = null;
+    cont = $('rsHoras'); cont.innerHTML = '';
+    hs.forEach(function (t) { cont.appendChild(chip(t12(t), t === rs.hora, function () { rs.hora = t; pintar(); })); });
+    $('rsSinHoras').hidden = hs.length > 0;
+    cont = $('rsOcas'); cont.innerHTML = '';
+    OCAS.forEach(function (o) { var b = chip(o, rs.ocasion === o, function () { rs.ocasion = rs.ocasion === o ? '' : o; pintar(); }); b.style.minHeight = '44px'; b.style.fontSize = '14px'; cont.appendChild(b); });
+    $('rsPax').textContent = rs.pax;
+    var x = dia(Math.max(0, rs.dia)), diaTxt = DIAS_L[x.getDay()].charAt(0).toUpperCase() + DIAS_L[x.getDay()].slice(1) + ' ' + x.getDate() + ' de ' + MESES_L[x.getMonth()];
+    var paxTxt = rs.pax + (rs.pax === 1 ? ' persona' : ' personas'), sede = SEDES[rs.sede];
+    $('rsDia').textContent = diaTxt; $('rsHoraTxt').textContent = rs.hora != null ? t12(rs.hora) : 'Elige una hora';
+    $('rsPaxTxt').textContent = paxTxt; $('rsSedeTxt').textContent = sede.n;
+    var nombre = $('rsNombre').value.trim();
+    var msg = ['¡Hola Burger Hill ' + sede.n + '! Quiero reservar una mesa:', '', '• Sede: ' + sede.n, '• Día: ' + diaTxt,
+      '• Hora: ' + (rs.hora != null ? t12(rs.hora) : '—'), '• Personas: ' + paxTxt, '• Ocasión: ' + (rs.ocasion || 'Sin ocasión especial'),
+      '• A nombre de: ' + (nombre || '(sin nombre)'), '', 'Reserva hecha desde la página web. ¿Me confirman, por favor?'].join('\n');
+    var btn = $('rsEnviar'), listo = rs.hora != null;
+    btn.setAttribute('aria-disabled', listo ? 'false' : 'true');
+    btn.href = listo ? 'https://wa.me/' + sede.wa + '?text=' + encodeURIComponent(msg) : '#';
+    btn.innerHTML = listo ? 'Reservar por WhatsApp <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' : 'Elige una hora';
+  }
+  $('rsMenos').addEventListener('click', function () { rs.pax = Math.max(1, rs.pax - 1); pintar(); });
+  $('rsMas').addEventListener('click', function () { rs.pax = Math.min(20, rs.pax + 1); pintar(); });
+  $('rsNombre').addEventListener('input', pintar);
+  $('rsForm').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('rsEnviar').addEventListener('click', function (e) { if (this.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+  pintar();
+
+  // Buzón del parche
+  var bz = { sede: 'palo', est: 0, nps: null };
+  var ETQ = ['Toca las estrellas', 'Nos fue mal 😕', 'Regular', 'Bien', '¡Muy bien!', '¡Brutal! 🔥'];
+  var BZ_WA = { palo: ['Palogrande', '573053993947'], flo: ['La Florida', '573123588258'] };
+  function bzPintar() {
+    document.querySelectorAll('#bzSedes button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.s === bz.sede ? 'true' : 'false'); });
+    document.querySelectorAll('#bzEstrellas button').forEach(function (b) { var v = +b.dataset.v; b.classList.toggle('on', v <= bz.est); b.setAttribute('aria-pressed', v === bz.est ? 'true' : 'false'); });
+    $('bzEtq').textContent = ETQ[bz.est];
+    document.querySelectorAll('#bzNps button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.v === bz.nps ? 'true' : 'false'); });
+    var ok = bz.est > 0 && bz.nps !== null, btn = $('bzEnviar'), sede = BZ_WA[bz.sede];
+    var com = $('bzComentario').value.trim(), nom = $('bzNombre').value.trim(), con = $('bzContacto').value.trim();
+    var msg = ['¡Hola Burger Hill ' + sede[0] + '! Les dejo mi opinión pa’ seguir mejorando el parche:', '',
+      '⭐ Calificación: ' + bz.est + ' de 5 (' + ETQ[bz.est].replace(/ [^\wáéíóú!¡]+$/i, '') + ')',
+      '📣 ¿Los recomendaría?: ' + (bz.nps === null ? '—' : bz.nps + ' de 10'),
+      '💬 Comentario: ' + (com || '—'), '👤 Nombre: ' + (nom || 'Anónimo'), '📱 Contacto: ' + (con || '—'), '', 'Enviado desde la página web.'].join('\n');
+    btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
+    btn.href = ok ? 'https://wa.me/' + sede[1] + '?text=' + encodeURIComponent(msg) : '#';
+    btn.textContent = ok ? 'Enviar mi opinión' : (bz.est ? 'Elige del 0 al 10 para enviar' : 'Califica para enviar');
+  }
+  document.querySelectorAll('#bzSedes button').forEach(function (b) { b.addEventListener('click', function () { bz.sede = b.dataset.s; bzPintar(); }); });
+  document.querySelectorAll('#bzEstrellas button').forEach(function (b) { b.addEventListener('click', function () { bz.est = +b.dataset.v; bzPintar(); }); });
+  document.querySelectorAll('#bzNps button').forEach(function (b) { b.addEventListener('click', function () { bz.nps = +b.dataset.v; bzPintar(); }); });
+  ['bzComentario', 'bzNombre', 'bzContacto'].forEach(function (id) { $(id).addEventListener('input', bzPintar); });
+  $('bzForm').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('bzEnviar').addEventListener('click', function (e) { if (this.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+  bzPintar();
+
+  // Pantalla completa
+  var pc = document.getElementById('pc');
+  if (document.fullscreenEnabled || document.webkitFullscreenEnabled) {
+    pc.style.display = 'flex';
+    pc.addEventListener('click', function () {
+      var el = document.documentElement, on = document.fullscreenElement || document.webkitFullscreenElement;
+      if (on) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    });
+  }
+})();
+</script>
+<script>
+/* Antojo: el video solo corre cuando está en pantalla */
+(function () {
+  var v = document.getElementById('avVideo'); if (!v) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es[0].isIntersecting ? v.play().catch(function(){}) : v.pause(); }, { threshold: .2 }).observe(v);
+})();
+</script>
+<script>
+/* Niños: entrada del mosaico y parallax de la foto grande */
+(function () {
+  var gal = document.getElementById('ninosGal'), hero = document.getElementById('ninosHero'); if (!gal) return;
+  var figs = [].slice.call(gal.querySelectorAll('figure'));
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }); }, { threshold: .15 });
+    figs.forEach(function (f) { io.observe(f); });
+  } else figs.forEach(function (f) { f.classList.add('vis'); });
+  var img = hero.querySelector('img');
+  function par() {
+    var r = hero.getBoundingClientRect(), vh = window.innerHeight; if (r.bottom < 0 || r.top > vh) return;
+    var p = (vh - r.top) / (vh + r.height); img.style.setProperty('--py', (-p * r.height * 0.15).toFixed(1) + 'px');
+  }
+  window.addEventListener('scroll', function () { requestAnimationFrame(par); }, { passive: true }); par();
+})();
+</script>
+<script>
+/* BBC: el video solo corre cuando está en pantalla */
+(function () {
+  var v = document.getElementById('bbcVideo'); if (!v) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es[0].isIntersecting ? v.play().catch(function(){}) : v.pause(); }, { threshold: .15 }).observe(v);
+})();
+</script>
+<script>
+/* Deportes: filtro de la programación */
+(function () {
+  var bs = document.querySelectorAll('.prog-filtros button'), items = document.querySelectorAll('#progLista .pt');
+  [].forEach.call(bs, function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      [].forEach.call(bs, function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      [].forEach.call(items, function (it) { it.hidden = !(f === 'todos' || it.getAttribute('data-t') === f); });
+    });
+  });
+})();
+
+(function(){
+  var v = document.getElementById('tvVideo'); if (!v || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+  new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }); }, {threshold:.2}).observe(v);
+})();
+
+(function(){
+  var b = document.getElementById('wafBtn'), p = document.getElementById('wafPanel'); if (!b) return;
+  function set(o){ p.hidden = !o; b.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  b.addEventListener('click', function(e){ e.stopPropagation(); set(p.hidden); });
+  document.addEventListener('click', function(e){ if (!p.hidden && !document.getElementById('waf').contains(e.target)) set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+})();
+</script>
+</body>
+</html>
