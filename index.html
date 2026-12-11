@@ -417,7 +417,9 @@ footer{background:var(--negro);color:#d6cfc3}
 .ninos-info{grid-template-columns:1fr;gap:16px}
 .ninos-info .juguete div{flex-direction:row;align-items:center;gap:14px;padding:18px 22px}
 .ninos-info .juguete div svg{flex:none}
-.ninos-info .juguete b{font-size:17px}
+.ninos-info .juguete{grid-template-columns:1fr}
+.ninos-info .juguete div{justify-content:center}
+.ninos-info .juguete b{font-size:clamp(18px,2vw,22px)}
 .ninos-info .juguete span{margin-left:auto;text-align:right}
 .ninos-info .combos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:980px){.ninos-info .juguete{grid-template-columns:1fr}.ninos-info .combos{grid-template-columns:1fr}}
@@ -610,9 +612,7 @@ footer{background:var(--negro);color:#d6cfc3}
     </div>
     <div class="dos ninos-info">
       <div class="juguete">
-        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FAAF40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M15.5 12h.01M18 14h.01"/></svg><b>Zona de juegos</b><span>Futbolín, peluches y dibujo</span></div>
-        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FAAF40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg><b>Diversión segura</b><span>Cerca de tu mesa</span></div>
-        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FAAF40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM12 3v4M8 5l1 2M16 5l-1 2"/></svg><b>Menú infantil</b><span>Con jugo incluido</span></div>
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FAAF40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM12 3v4M8 5l1 2M16 5l-1 2"/></svg><b>Menú infantil para ellos</b></div>
       </div>
       <div class="combos">
       <article class="combo">
