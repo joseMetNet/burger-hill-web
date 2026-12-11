@@ -103,6 +103,7 @@ section{position:relative}
 /* 3 · Deportes */
 #deportes{background:var(--mostaza);color:var(--negro)}
 #deportes .eyebrow{color:var(--negro)}
+.dep-grito{margin:0;font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(24px,2.6vw,34px);line-height:1.05;color:var(--negro)}
 .envivo{display:inline-flex;align-items:center;gap:10px;background:var(--negro);color:#fff;border-radius:999px;padding:9px 16px 9px 12px;font-family:Antonio,sans-serif;font-weight:700;letter-spacing:.14em;font-size:15px;align-self:flex-start}
 .envivo i{width:12px;height:12px;border-radius:50%;background:var(--rojo);animation:late 1.2s infinite}
 @keyframes late{50%{opacity:.25}}
@@ -442,6 +443,10 @@ footer{background:var(--negro);color:#d6cfc3}
 .brindis{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;background:#000;padding-top:150px}
 .brindis>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .brindis::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.95) 0%,rgba(10,10,10,.6) 30%,rgba(10,10,10,0) 62%),linear-gradient(90deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 55%)}
+.br-fotos{position:absolute;inset:0}
+.br-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.4s ease,transform 7s linear}
+.br-fotos img.on{opacity:1;transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.br-fotos{display:none}}
 .br-txt{position:relative;z-index:2;width:100%;max-width:1280px;margin:0 auto;padding:0 24px 7vh;display:flex;flex-direction:column;gap:18px}
 .br-txt .eyebrow{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .br-alianza{white-space:nowrap;font-size:clamp(12px,3.6vw,15px);letter-spacing:.14em}
@@ -451,48 +456,12 @@ footer{background:var(--negro);color:#d6cfc3}
 .br-txt .titulo{max-width:14ch;font-size:clamp(44px,min(6.4vw,10.5vh),112px);line-height:.92;text-shadow:0 8px 40px rgba(0,0,0,.45)}
 .br-txt .titulo span{color:var(--mostaza)}
 .br-txt .lead{color:#E9E4DA;max-width:520px}
-.grifo{padding-top:96px;padding-bottom:110px}
-.grifo-cab{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 24px;margin-bottom:30px}
-.grifo-cab .eyebrow{grid-column:1/-1}
-.grifo-tit{font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(34px,4.4vw,64px);line-height:.98;margin:0}
-.grifo-tit span{color:var(--mostaza);display:block}
-.grifo-pista{margin:0;font-family:Antonio,sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gris)}
-.galpola{display:flex;gap:14px;height:clamp(420px,64vh,600px)}
-.gp{position:relative;flex:1;min-width:0;border-radius:30px;overflow:hidden;cursor:pointer;background:#000;transition:flex .65s cubic-bezier(.2,.8,.2,1);outline:none}
-.gp.on{flex:4.2}
-.gp:focus-visible{box-shadow:0 0 0 3px var(--mostaza)}
-.gp img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transform:translate(var(--mx,0px),var(--my,0px)) scale(1.02);transition:transform .35s ease-out,filter .5s ease;filter:brightness(.55) saturate(.8)}
-.gp.on img{filter:none}
-.gp-neon.on img{animation:neon 5s ease-in-out infinite}
-.gp::before{content:var(--n);position:absolute;left:22px;top:18px;z-index:2;font-family:Antonio,sans-serif;font-weight:700;font-size:15px;letter-spacing:.16em;color:var(--mostaza)}
-.gp::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.45) 100%);pointer-events:none;transition:opacity .5s ease}
-.gp.on::after{background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,0) 48%)}
-.gp-tab{position:absolute;left:50%;bottom:28px;z-index:2;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font-family:Antonio,sans-serif;font-weight:700;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--crema);transition:opacity .3s ease}
-.gp.on .gp-tab{opacity:0}
-.gp-info{position:absolute;left:28px;right:28px;bottom:26px;z-index:2;opacity:0;transform:translateY(18px);transition:opacity .4s ease .15s,transform .5s cubic-bezier(.2,.8,.2,1) .15s}
-.gp.on .gp-info{opacity:1;transform:none}
-.gp-info b{display:flex;align-items:center;gap:12px;font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(30px,3.4vw,52px);line-height:1;color:var(--crema);text-shadow:0 6px 30px rgba(0,0,0,.6)}
-.gp-info p{margin:10px 0 0;color:#E9E4DA;font-size:17px;max-width:36ch}
-.gp-dot{width:12px;height:12px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(139,197,63,.25);animation:latido 1.6s ease-in-out infinite;flex:none}
-@keyframes neon{0%,100%{filter:brightness(1)}48%{filter:brightness(1)}50%{filter:brightness(.55)}52%{filter:brightness(1.15)}54%{filter:brightness(.8)}56%{filter:brightness(1)}}
-@keyframes latido{50%{box-shadow:0 0 0 8px rgba(139,197,63,0)}}
 @media (max-width:820px){
   .brindis{min-height:92vh;padding-top:130px}
   .br-txt .titulo{font-size:clamp(40px,11vw,64px)}
   .brindis>video{object-position:58% 50%}
   .br-txt{padding-bottom:8vh}
-  .grifo{padding-top:56px;padding-bottom:80px}
-  .grifo-cab{grid-template-columns:1fr}
-  .galpola{flex-direction:column;height:auto;gap:10px}
-  .gp{flex:none;height:76px;border-radius:22px;transition:height .55s cubic-bezier(.2,.8,.2,1)}
-  .gp.on{flex:none;height:min(440px,62vh)}
-  .gp-tab{writing-mode:horizontal-tb;transform:translateY(-50%);left:64px;top:50%;bottom:auto;font-size:18px}
-  .gp::before{top:50%;transform:translateY(-50%);margin-top:-1px}
-  .gp.on::before{top:18px;transform:none;margin-top:0}
-  .gp-info{left:20px;right:20px;bottom:20px}
-  .gp-info p{font-size:15px}
 }
-@media (prefers-reduced-motion:reduce){.gp,.gp img,.gp-info{transition:none}.gp-neon.on img,.gp-dot{animation:none}}
 
 /* ------- Deportes: collage ------- */
 .dep-top{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
@@ -572,39 +541,15 @@ footer{background:var(--negro);color:#d6cfc3}
 <section id="bbc" aria-labelledby="bbc-t">
   <div class="brindis">
     <video id="bbcVideo" src="vid/bbc-pola.mp4" poster="vid/bbc-pola-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Pola BBC sirviéndose de la jarra a los vasos"></video>
+    <div class="br-fotos" id="brFotos" aria-hidden="true">
+      <img src="img/bbc-brindis.webp" alt="" width="1920" height="1280" loading="lazy" decoding="async">
+      <img src="img/dep-brindis.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
+      <img src="img/bbc-neon2.webp" alt="" width="1200" height="870" loading="lazy" decoding="async">
+    </div>
     <div class="br-txt">
       <p class="eyebrow"><span class="br-live"><i></i>En draft</span><span class="br-alianza">Alianza Burger Hill <span class="por">×</span> BBC</span></p>
       <h2 class="titulo" id="bbc-t">Pa’ que puedas brindar <span>con tu parche</span></h2>
       <p class="lead">Pola BBC fría y servida al momento pa’ acompañar tu burger y brindar con los panas.</p>
-    </div>
-  </div>
-  <div class="wrap grifo">
-    <div class="grifo-cab">
-      <p class="eyebrow">El parche en la mesa</p>
-      <h3 class="grifo-tit">Así se vive la pola <span>en Burger Hill</span></h3>
-      <p class="grifo-pista" aria-hidden="true">Toca o pasa el mouse por cada foto</p>
-    </div>
-    <div class="galpola" id="galpola">
-      <article class="gp on" tabindex="0" role="button" aria-expanded="true" style="--n:'01'">
-        <img src="img/bbc-brindis.webp" alt="Grupo de amigos brindando con pola BBC bajo el aviso iluminado de Burger Hill" width="1920" height="1280" loading="lazy" decoding="async">
-        <span class="gp-tab">¡Salud, parche!</span>
-        <div class="gp-info"><b>¡Salud, parche!</b><p>Brindis con los panas bajo el aviso de la casa.</p></div>
-      </article>
-      <article class="gp gp-neon" tabindex="0" role="button" aria-expanded="false" style="--n:'02'">
-        <img src="img/bbc-neon2.webp" alt="Aviso de neón de BBC con el logo de Burger Hill" width="1200" height="870" loading="lazy" decoding="async">
-        <span class="gp-tab">En el grifo hoy</span>
-        <div class="gp-info"><b><i class="gp-dot"></i>En el grifo hoy</b><p>Pola BBC servida al momento, bien fría.</p></div>
-      </article>
-      <article class="gp" tabindex="0" role="button" aria-expanded="false" style="--n:'03'">
-        <img src="img/pola-bbc.webp" alt="Jarra y pintas de pola BBC sobre una mesa de madera" width="1400" height="933" loading="lazy" decoding="async">
-        <span class="gp-tab">Jarra pa’l parche</span>
-        <div class="gp-info"><b>Jarra pa’l parche</b><p>Una pa’l centro de la mesa y que nadie se quede sin.</p></div>
-      </article>
-      <article class="gp" tabindex="0" role="button" aria-expanded="false" style="--n:'04'">
-        <img src="img/terraza.webp" alt="La terraza de Burger Hill de noche, con el aviso de BBC iluminado" width="932" height="1200" loading="lazy" decoding="async">
-        <span class="gp-tab">La terraza de noche</span>
-        <div class="gp-info"><b>La terraza de noche</b><p>Luces, buena música y el parche completo.</p></div>
-      </article>
     </div>
   </div>
 </section>
@@ -615,12 +560,8 @@ footer{background:var(--negro);color:#d6cfc3}
     <div class="texto">
       <span class="envivo"><i></i>EN VIVO</span>
       <h2 class="titulo">Deportes en vivo pa’l parche</h2>
-      <p class="lead">El partido se ve mejor con burger, pola y los panas al lado. Escoge la mesa, pide la jarra y que ruede el balón.</p>
-      <ul class="lista-check">
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Los partidos en vivo, con el parche completo.</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Jarras de pola BBC pa’ celebrar cada gol.</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Entradas pa’ compartir mientras ves el juego.</li>
-      </ul>
+      <p class="lead">Nada mejor que Burger, pola y deportes con los amigos.</p>
+      <p class="dep-grito">¡Arma combo y cae con tus panas!</p>
       <div class="dep-acciones"><a class="btn btn-negro" style="align-self:flex-start" href="https://wa.me/573053993947?text=Hola%20Burger%20Hill%2C%20%C2%BFqu%C3%A9%20partido%20van%20a%20pasar%20hoy%3F" target="_blank" rel="noopener">¿Qué partido pasan hoy?</a><a class="btn btn-borde" href="#reservar">Reserva tu mesa pa’l partido</a></div>
     </div>
     <div class="dep-collage">
@@ -1169,26 +1110,15 @@ footer{background:var(--negro);color:#d6cfc3}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
 })();
 (function(){
-  var g = document.getElementById('galpola'); if (!g) return;
-  var ps = [].slice.call(g.querySelectorAll('.gp')), toco = false, timer;
-  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function abrir(p){ ps.forEach(function(x){ var on = x === p; x.classList.toggle('on', on); x.setAttribute('aria-expanded', on ? 'true' : 'false'); }); }
-  ps.forEach(function(p){
-    p.addEventListener('click', function(){ toco = true; abrir(p); });
-    p.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toco = true; abrir(p); } });
-    p.addEventListener('mouseenter', function(){ if (window.matchMedia('(hover: hover)').matches) { toco = true; abrir(p); } });
-    p.addEventListener('mousemove', function(e){
-      if (quieto || !p.classList.contains('on')) return;
-      var r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      p.style.setProperty('--mx', (-x * 22).toFixed(1) + 'px'); p.style.setProperty('--my', (-y * 16).toFixed(1) + 'px');
-    });
-    p.addEventListener('mouseleave', function(){ p.style.setProperty('--mx', '0px'); p.style.setProperty('--my', '0px'); });
-  });
-  if (quieto || !('IntersectionObserver' in window)) return;
+  var f = document.getElementById('brFotos'); if (!f) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ims = [].slice.call(f.querySelectorAll('img')), i = -1, timer = null;
+  function paso(){ i = (i + 1) % (ims.length + 1); ims.forEach(function(im, k){ im.classList.toggle('on', k === i - 1); }); timer = setTimeout(paso, i === 0 ? 5000 : 4200); }
+  if (!('IntersectionObserver' in window)) { timer = setTimeout(paso, 5000); return; }
   new IntersectionObserver(function(es){ es.forEach(function(e){
-    clearInterval(timer);
-    if (e.isIntersecting) timer = setInterval(function(){ if (toco) return clearInterval(timer); var i = ps.findIndex(function(x){ return x.classList.contains('on'); }); abrir(ps[(i + 1) % ps.length]); }, 4200);
-  }); }, {threshold:.35}).observe(g);
+    if (e.isIntersecting && !timer) paso();
+    if (!e.isIntersecting && timer) { clearTimeout(timer); timer = null; }
+  }); }, {threshold:.2}).observe(f);
 })();
 </script>
 </body>
