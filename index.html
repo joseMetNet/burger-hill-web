@@ -187,7 +187,10 @@ section{position:relative}
 .pistas i:nth-child(1){width:82%}.pistas i:nth-child(2){width:64%}.pistas i:nth-child(3){width:74%}.pistas i:nth-child(4){width:52%}
 @media (max-width:560px){.playlist{grid-template-columns:110px minmax(0,1fr);gap:14px}.datos{min-height:110px;padding-right:0;padding-bottom:64px}.play{width:50px;height:50px;right:auto;left:0;bottom:0}}
 .btn-spotify{background:#1ED760;color:#000}
-.sp-embed{border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);background:#121212}
+#musica .ondas i{background:#1ED760}
+#musica .eyebrow{color:#1ED760}
+.sp-badge{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:#1ED760;color:#000;border-radius:999px;padding:7px 16px 7px 8px;font-weight:800;font-size:15px;box-shadow:0 0 0 6px rgba(30,215,96,.15)}
+.sp-embed{border-radius:16px;overflow:hidden;background:#121212;box-shadow:0 0 0 2px #1ED760,0 0 60px rgba(30,215,96,.35),0 24px 60px rgba(0,0,0,.45)}
 .sp-embed iframe{display:block;border:0;width:100%;height:452px}
 @media (max-width:560px){.sp-embed iframe{height:380px}}
 .ondas{display:flex;gap:6px;align-items:flex-end;height:42px}
@@ -444,34 +447,35 @@ footer{background:var(--negro);color:#d6cfc3}
 #bbc{background:var(--negro)}
 .brindis{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;background:#000;padding-top:150px}
 .brindis>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.brindis::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.95) 0%,rgba(10,10,10,.6) 30%,rgba(10,10,10,0) 62%),linear-gradient(90deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 55%)}
-.br-collage{position:absolute;z-index:2;right:max(24px,4vw);top:150px;bottom:9vh;width:min(46vw,660px)}
-.bc{position:absolute;margin:0;border-radius:22px;overflow:hidden;background:#111;border:2px solid rgba(255,255,255,.85);box-shadow:0 30px 60px rgba(0,0,0,.55);opacity:0;transform:translateY(50px) rotate(var(--r)) scale(.94);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
-.bc img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.bc span{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;background:var(--mostaza);color:var(--negro);border-radius:999px;padding:6px 14px;font-family:Antonio,sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px}
-.bc .bc-vivo{background:rgba(13,13,13,.85);color:#fff;backdrop-filter:blur(6px)}
-.bc-vivo i{width:9px;height:9px;border-radius:50%;background:var(--verde);animation:late 1.4s infinite}
-.bc1 span{left:auto;right:14px;top:14px;bottom:auto}
-.bc1{--r:4deg;top:0;right:4%;width:60%;aspect-ratio:3/2;z-index:1}
-.bc2{--r:-5deg;top:30%;left:0;width:56%;aspect-ratio:3/2;z-index:2}
-.bc3{--r:3deg;bottom:0;right:0;width:48%;aspect-ratio:4/3;z-index:3}
-.br-collage.vis .bc{opacity:1;transform:translateY(0) rotate(var(--r));animation:flota 6s ease-in-out infinite alternate}
-.br-collage.vis .bc2{transition-delay:.15s;animation-delay:-2s}
-.br-collage.vis .bc3{transition-delay:.3s;animation-delay:-4s}
+.brindis::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d0d0d 0%,rgba(13,13,13,.92) 12%,rgba(10,10,10,.6) 30%,rgba(10,10,10,0) 62%),linear-gradient(90deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 55%)}
+.puente{position:relative;z-index:4;background:var(--negro);margin-top:-150px;padding:0 0 40px}
+.puente::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(180deg,rgba(13,13,13,0),var(--negro));pointer-events:none}
+.pt-fondo{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);white-space:nowrap;overflow:hidden;font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(70px,11vw,170px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(250,175,64,.22);pointer-events:none;user-select:none}
+.pt-fila{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:start}
+.ptc{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#111;aspect-ratio:4/5;border:2px solid rgba(255,255,255,.9);box-shadow:0 30px 60px rgba(0,0,0,.6);opacity:0;transform:translateY(70px) rotate(var(--r)) scale(.94);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.ptc img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ptc figcaption{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;background:var(--mostaza);color:var(--negro);border-radius:999px;padding:6px 13px;font-family:Antonio,sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px}
+.ptc .ptc-vivo{background:rgba(13,13,13,.85);color:#fff;backdrop-filter:blur(6px)}
+.ptc-vivo i{width:9px;height:9px;border-radius:50%;background:var(--verde);animation:late 1.4s infinite}
+.ptc1{--r:-4deg;margin-top:10px}.ptc1 img{object-position:55% 50%}
+.ptc2{--r:3deg;margin-top:70px}.ptc2 img{object-position:50% 50%}
+.ptc3{--r:-2deg;margin-top:0}.ptc3 img{object-position:45% 50%}
+.ptc4{--r:4deg;margin-top:60px}.ptc4 img{object-position:50% 50%}
+.puente.vis .ptc{opacity:1;transform:translateY(0) rotate(var(--r));animation:flota 6s ease-in-out infinite alternate}
+.puente.vis .ptc2{transition-delay:.12s;animation-delay:-1.5s}.puente.vis .ptc3{transition-delay:.24s;animation-delay:-3s}.puente.vis .ptc4{transition-delay:.36s;animation-delay:-4.5s}
 @keyframes flota{from{translate:0 0}to{translate:0 -14px}}
-.bc:hover{z-index:5;box-shadow:0 40px 80px rgba(0,0,0,.7)}
-.bc:hover img{transform:scale(1.07)}
-@media (min-width:821px){.br-txt>*{max-width:min(600px,48vw)}}
+.ptc:hover{z-index:3;box-shadow:0 40px 80px rgba(0,0,0,.75)}
+.ptc:hover img{transform:scale(1.08)}
 @media (max-width:820px){
-  .brindis{min-height:0}
-  .br-collage{left:14px;right:14px;top:128px;bottom:auto;width:auto;height:min(92vw,400px)}
-  .bc1{width:64%;right:0}.bc2{width:60%;top:34%}.bc3{width:50%;right:2%}
-  .bc span{font-size:11px;padding:4px 10px;left:10px;bottom:10px}
-  .bc1 span{left:auto;right:10px;top:10px;bottom:auto}
-  .bc{border-radius:16px}
+  .puente{margin-top:-90px;padding-bottom:24px}
+  .puente::before{height:90px}
+  .pt-fila{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .ptc{border-radius:16px}
+  .ptc1{margin-top:0}.ptc2{margin-top:36px}.ptc3{margin-top:-20px}.ptc4{margin-top:16px}
+  .ptc figcaption{font-size:11px;padding:4px 10px;left:8px;bottom:8px}
 }
-@media (prefers-reduced-motion:reduce){.bc,.br-collage.vis .bc{opacity:1;transform:rotate(var(--r));transition:none;animation:none}}
-.br-txt{position:relative;z-index:3;width:100%;max-width:1280px;margin:0 auto;padding:0 24px 7vh;display:flex;flex-direction:column;gap:18px}
+@media (prefers-reduced-motion:reduce){.ptc,.puente.vis .ptc{opacity:1;transform:rotate(var(--r));transition:none;animation:none}}
+.br-txt{position:relative;z-index:3;width:100%;max-width:1280px;margin:0 auto;padding:0 24px calc(150px + 4vh);display:flex;flex-direction:column;gap:18px}
 .br-txt .eyebrow{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .br-alianza{white-space:nowrap;font-size:clamp(12px,3.6vw,15px);letter-spacing:.14em}
 .br-live{display:inline-flex;align-items:center;gap:8px;background:var(--rojo);color:#fff;border-radius:999px;padding:5px 12px;letter-spacing:.14em}
@@ -481,10 +485,10 @@ footer{background:var(--negro);color:#d6cfc3}
 .br-txt .titulo span{color:var(--mostaza)}
 .br-txt .lead{color:#E9E4DA;max-width:520px}
 @media (max-width:820px){
-  .brindis{min-height:92vh;padding-top:calc(150px + min(92vw,400px))}
+  .brindis{min-height:92vh;padding-top:130px}
   .br-txt .titulo{font-size:clamp(40px,11vw,64px)}
   .brindis>video{object-position:58% 50%}
-  .br-txt{padding-bottom:8vh}
+  .br-txt{padding-bottom:120px}
 }
 
 /* ------- Deportes: collage ------- */
@@ -577,11 +581,6 @@ footer{background:var(--negro);color:#d6cfc3}
 <section id="bbc" aria-labelledby="bbc-t">
   <div class="brindis">
     <video id="bbcVideo" src="vid/bbc-pola.mp4" poster="vid/bbc-pola-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Pola BBC sirviéndose de la jarra a los vasos"></video>
-    <div class="br-collage" id="brCollage" aria-hidden="true">
-      <figure class="bc bc1"><img src="img/bbc-brindis.webp" alt="" width="1920" height="1280" loading="lazy" decoding="async"><span>¡Salud, parche!</span></figure>
-      <figure class="bc bc2"><img src="img/dep-brindis.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async"><span>Jarra pa’l centro</span></figure>
-      <figure class="bc bc3"><img src="img/bbc-neon2.webp" alt="" width="1200" height="870" loading="lazy" decoding="async"><span class="bc-vivo"><i></i>En el grifo hoy</span></figure>
-    </div>
     <div class="br-txt">
       <p class="eyebrow"><span class="br-live"><i></i>En draft</span><span class="br-alianza">Alianza Burger Hill <span class="por">×</span> BBC</span></p>
       <h2 class="titulo" id="bbc-t">Pa’ que puedas brindar <span>con tu parche</span></h2>
@@ -589,6 +588,17 @@ footer{background:var(--negro);color:#d6cfc3}
     </div>
   </div>
 </section>
+
+<!-- Puente: el parche, entre la pola y el gol -->
+<div class="puente" id="puente" aria-label="Así se vive el parche en Burger Hill">
+  <div class="pt-fondo" aria-hidden="true">Salud ★ Gol ★ Parche ★ Salud ★ Gol ★ Parche ★</div>
+  <div class="wrap pt-fila">
+    <figure class="ptc ptc1"><img src="img/bbc-brindis.webp" alt="Amigos brindando con pola BBC bajo el aviso de Burger Hill" width="1920" height="1280" loading="lazy" decoding="async"><figcaption>¡Salud, parche!</figcaption></figure>
+    <figure class="ptc ptc2"><img src="img/bbc-mesa.webp" alt="Amigos riendo en la mesa con burgers y jarras de pola BBC" width="1400" height="933" loading="lazy" decoding="async"><figcaption>Jarra pa’l centro</figcaption></figure>
+    <figure class="ptc ptc3"><img src="img/dep-brindis.webp" alt="Parche brindando con pola BBC en una mesa de Burger Hill" width="1500" height="1000" loading="lazy" decoding="async"><figcaption>Brindis de gol</figcaption></figure>
+    <figure class="ptc ptc4"><img src="img/bbc-neon2.webp" alt="Neón de BBC con el logo de Burger Hill" width="1200" height="870" loading="lazy" decoding="async"><figcaption class="ptc-vivo"><i></i>En el grifo hoy</figcaption></figure>
+  </div>
+</div>
 
 <!-- 3 · Deportes -->
 <section id="deportes" class="dep-v" aria-labelledby="dep-t">
@@ -691,6 +701,7 @@ footer{background:var(--negro);color:#d6cfc3}
   <div class="wrap dos">
     <div class="texto">
       <div class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="sp-badge"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#000"/><path d="M6.2 9.3c3.8-1.1 8.4-.8 11.7 1.2M6.8 12.4c3.2-.9 7-.6 9.8 1.1M7.4 15.3c2.6-.7 5.6-.5 7.9.9" stroke="#1ED760" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>Suena en Spotify</span>
       <p class="eyebrow">La playlist de Burger Hill</p>
       <h2 class="titulo">Música pa’ parchar</h2>
       <p class="lead" style="color:#d6cfc3">La música que suena en el parche, pa’ que la pongas en tu casa, en el carro o mientras llegas por tu burger.</p>
@@ -1131,9 +1142,9 @@ footer{background:var(--negro);color:#d6cfc3}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
 })();
 (function(){
-  var c = document.getElementById('brCollage'); if (!c) return;
+  var c = document.getElementById('puente'); if (!c) return;
   if (!('IntersectionObserver' in window)) { c.classList.add('vis'); return; }
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { c.classList.add('vis'); io.disconnect(); } }); }, {threshold:.2});
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { c.classList.add('vis'); io.disconnect(); } }); }, {threshold:.15});
   io.observe(c);
 })();
 (function(){
