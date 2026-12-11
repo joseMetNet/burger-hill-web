@@ -485,30 +485,31 @@ footer{background:var(--negro);color:#d6cfc3}
 }
 
 /* ------- Deportes: collage ------- */
-.dep-v{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#000;color:#fff;padding-top:150px}
-.dep-v>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:depzoom 16s ease-in-out infinite alternate}
-@keyframes depzoom{to{transform:scale(1.12)}}
-.dep-v::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,10,10,.96) 0%,rgba(10,10,10,.7) 28%,rgba(10,10,10,.05) 62%),linear-gradient(90deg,rgba(10,10,10,.7) 0%,rgba(10,10,10,0) 60%)}
-.dep-v::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 0 10px var(--mostaza)}
-.dep-marcador{position:absolute;top:128px;right:24px;z-index:3;display:flex;align-items:center;gap:14px;background:rgba(13,13,13,.82);backdrop-filter:blur(8px);border:1px solid rgba(250,175,64,.35);border-radius:16px;padding:10px 18px;font-family:Antonio,sans-serif;font-weight:700;letter-spacing:.08em;font-size:17px;white-space:nowrap}
-.dep-marcador b{font-family:Cooper,Georgia,serif;font-size:26px;color:var(--mostaza);letter-spacing:0}
+.dep-v{position:relative;background:var(--negro);color:#fff;padding:24px 0 0;overflow:hidden}
+.dep-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center;padding-bottom:90px}
+.dep-media{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:16/10;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 2px rgba(250,175,64,.5);transform:rotate(1.2deg)}
+.dep-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.03);animation:depzoom 16s ease-in-out infinite alternate}
+.dep-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.35),rgba(0,0,0,0) 40%);pointer-events:none}
+@keyframes depzoom{to{transform:scale(1.1)}}
+.dep-marcador{position:absolute;top:16px;left:16px;right:16px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(13,13,13,.78);backdrop-filter:blur(8px);border:1px solid rgba(250,175,64,.35);border-radius:14px;padding:8px 14px;font-family:Antonio,sans-serif;font-weight:700;letter-spacing:.08em;font-size:16px;white-space:nowrap}
+.dep-marcador b{font-family:Cooper,Georgia,serif;font-size:24px;color:var(--mostaza);letter-spacing:0}
 .dm-vivo{display:inline-flex;align-items:center;gap:8px;background:var(--rojo);border-radius:999px;padding:4px 10px;font-size:13px;letter-spacing:.14em}
 .dm-vivo i{width:8px;height:8px;border-radius:50%;background:#fff;animation:late 1.2s infinite}
 .dm-min{color:var(--mostaza);font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
-.dep-txt{position:relative;z-index:2;width:100%;max-width:1280px;margin:0 auto;padding:0 24px 40px;display:flex;flex-direction:column;gap:16px}
-.dep-gol{margin:0 0 -8px;font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(56px,8vw,128px);line-height:.85;color:transparent;-webkit-text-stroke:2px var(--mostaza);opacity:.9;transform-origin:left bottom;animation:golpe 2.6s cubic-bezier(.2,.8,.2,1) infinite}
+.dep-txt{display:flex;flex-direction:column;gap:16px}
+.dep-gol{margin:0 0 -6px;font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(52px,7vw,110px);line-height:.85;color:transparent;-webkit-text-stroke:2px var(--mostaza);transform-origin:left bottom;animation:golpe 2.6s cubic-bezier(.2,.8,.2,1) infinite}
 @keyframes golpe{0%,100%{transform:scale(1)}8%{transform:scale(1.06);color:var(--mostaza)}22%{transform:scale(1);color:transparent}}
-.dep-txt .titulo{max-width:17ch;font-size:clamp(40px,min(5.2vw,8.5vh),92px);line-height:.92;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.5)}
+.dep-txt .titulo{font-size:clamp(40px,4.6vw,76px);line-height:.92;color:#fff}
 .dep-txt .titulo span{color:var(--mostaza)}
 .dep-txt .lead{color:#E9E4DA;max-width:520px;margin:0}
-.dep-grito{margin:0;font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(24px,2.6vw,36px);line-height:1.05;color:var(--mostaza)}
+.dep-grito{margin:0;font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(22px,2.3vw,32px);line-height:1.05;color:var(--mostaza)}
 .dep-acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
 .dep-cinta{position:relative;z-index:2;background:var(--mostaza);color:var(--negro);overflow:hidden;padding:14px 0;transform:rotate(-1.2deg) scale(1.03);margin-bottom:-4px}
 .dep-cinta-in{display:flex;width:max-content;animation:depcinta 26s linear infinite}
 .dep-cinta span{font-family:Antonio,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(18px,2vw,26px);white-space:nowrap;padding-right:.6em}
 @keyframes depcinta{to{transform:translateX(-50%)}}
-@media (max-width:820px){.dep-v{min-height:92vh;padding-top:200px}.dep-v>video{object-position:40% 50%}.dep-marcador{top:132px;left:14px;right:14px;justify-content:space-between;gap:8px;font-size:14px;padding:8px 12px}.dep-marcador b{font-size:20px}.dm-vivo{font-size:11px;padding:3px 8px}.dep-txt .titulo{font-size:clamp(40px,11vw,64px)}.dep-v::after{box-shadow:inset 0 0 0 6px var(--mostaza)}}
-@media (prefers-reduced-motion:reduce){.dep-v>video,.dep-gol,.dep-cinta-in,.dm-vivo i{animation:none}}
+@media (max-width:900px){.dep-grid{grid-template-columns:1fr;gap:28px;padding-bottom:64px}.dep-media{order:-1;transform:none;aspect-ratio:4/3;border-radius:22px}.dep-marcador{top:10px;left:10px;right:10px;font-size:12px;padding:6px 10px;gap:6px}.dep-marcador b{font-size:18px}.dm-vivo{font-size:10px;padding:3px 7px}.dep-txt .titulo{font-size:clamp(38px,10.5vw,60px)}}
+@media (prefers-reduced-motion:reduce){.dep-media video,.dep-gol,.dep-cinta-in,.dm-vivo i{animation:none}}
 </style>
 </head>
 <body>
@@ -588,18 +589,22 @@ footer{background:var(--negro);color:#d6cfc3}
 
 <!-- 3 · Deportes -->
 <section id="deportes" class="dep-v" aria-labelledby="dep-t">
-  <video id="depVideo" src="vid/dep-gol.mp4" poster="vid/dep-gol-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Parche de amigos celebrando un gol y brindando con pola en Burger Hill"></video>
-  <div class="dep-marcador" aria-hidden="true">
-    <span class="dm-vivo"><i></i>EN VIVO</span>
-    <span class="dm-eq">BURGER HILL</span><b>VS</b><span class="dm-eq">TU PARCHE</span>
-    <span class="dm-min" id="depMin">89'</span>
-  </div>
-  <div class="dep-txt">
-    <p class="dep-gol" aria-hidden="true">¡Goool!</p>
-    <h2 class="titulo" id="dep-t">Deportes en vivo <span>pa’l parche</span></h2>
-    <p class="lead">Nada mejor que Burger, pola y deportes con los amigos.</p>
-    <p class="dep-grito">¡Arma combo y cae con tus panas!</p>
-    <div class="dep-acciones"><a class="btn btn-mostaza" href="#reservar">Reserva tu mesa pa’l partido</a></div>
+  <div class="wrap dep-grid">
+    <div class="dep-txt">
+      <p class="dep-gol" aria-hidden="true">¡Goool!</p>
+      <h2 class="titulo" id="dep-t">Deportes en vivo <span>pa’l parche</span></h2>
+      <p class="lead">Nada mejor que Burger, pola y deportes con los amigos.</p>
+      <p class="dep-grito">¡Arma combo y cae con tus panas!</p>
+      <div class="dep-acciones"><a class="btn btn-mostaza" href="#reservar">Reserva tu mesa pa’l partido</a></div>
+    </div>
+    <div class="dep-media">
+      <video id="depVideo" src="vid/dep-gol.mp4" poster="vid/dep-gol-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Parche de amigos celebrando un gol y brindando con pola en Burger Hill"></video>
+      <div class="dep-marcador" aria-hidden="true">
+        <span class="dm-vivo"><i></i>EN VIVO</span>
+        <span class="dm-eq">BURGER HILL</span><b>VS</b><span class="dm-eq">TU PARCHE</span>
+        <span class="dm-min" id="depMin">89'</span>
+      </div>
+    </div>
   </div>
   <div class="dep-cinta" aria-hidden="true"><div class="dep-cinta-in"><span>Partido en vivo ★ Pola BBC fría ★ Burger Hill vs tu parche ★ Arma combo ★ Que ruede el balón ★ </span><span>Partido en vivo ★ Pola BBC fría ★ Burger Hill vs tu parche ★ Arma combo ★ Que ruede el balón ★ </span></div></div>
 </section>
