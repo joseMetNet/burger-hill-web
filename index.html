@@ -4,14 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Burger Hill · El parche de los amigos</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Burger Hill, el parche de los amigos en Manizales: smash burgers, pola BBC, deportes en vivo, plan en familia y reservas en Palogrande y La Florida.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Burger Hill · El parche de los amigos">
+<meta property="og:description" content="Smash burgers, pola BBC, deportes en vivo y plan en familia en Manizales.">
+<meta property="og:image" content="https://burger-hill-web.vercel.app/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="preload" href="img/cooper.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/terraza.webp" imagesrcset="img/terraza-480.webp 480w, img/terraza-800.webp 800w, img/terraza.webp 932w" imagesizes="100vw" fetchpriority="high">
 <style>
 @font-face{font-family:'Cooper';src:url(img/cooper.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:'Inter';src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Antonio';src:url(fonts/antonio.woff2) format('woff2');font-weight:100 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--barra:0px;--lh:clamp(64px,10vw,140px);--negro:#0d0d0d;--negro2:#171717;--crema:#F3EEE6;--mostaza:#FAAF40;--rojo:#EC1C24;--verde:#8BC53F;--vino:#4c1222;--lima:#DAFF00;--rosa:#FF5FE0;--gris:#bdb5a8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:112px}
+
+.chipb.dia{position:relative}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 body{margin:0;background:var(--negro);color:var(--crema);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -116,7 +129,7 @@ section{position:relative}
 
 /* 4 · Niños */
 #ninos{background:var(--crema);color:var(--negro)}
-#ninos .eyebrow{color:#9a6a12}
+#ninos .eyebrow{color:#7f560c}
 #ninos h2.titulo{font-size:clamp(36px,4.2vw,60px)}
 .combos{display:flex;flex-direction:column;gap:16px}
 .combo{background:#fff;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr);align-items:stretch;box-shadow:0 12px 30px rgba(13,13,13,.06)}
@@ -213,7 +226,7 @@ section{position:relative}
 
 /* 7 · Aliados */
 #aliados{background:#fff;color:var(--negro);overflow:hidden}
-#aliados .eyebrow{color:#9a6a12}
+#aliados .eyebrow{color:#7f560c}
 .carrusel{margin-top:44px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .pista-logos{display:flex;gap:18px;width:max-content;animation:carrusel 40s linear infinite}
 .carrusel:hover .pista-logos{animation-play-state:paused}
@@ -264,7 +277,7 @@ footer{background:var(--negro);color:#d6cfc3}
 #reservar{background:var(--negro);padding:110px 0}
 .rs-caja{background:var(--crema);color:var(--negro);border-radius:36px;overflow:hidden;display:flex;flex-wrap:wrap}
 .rs-izq{flex:1 1 380px;min-width:0;padding:48px 44px;display:flex;flex-direction:column;gap:20px;background:#EAE3D6;position:relative}
-.rs-izq .eyebrow{color:#9a6a12}
+.rs-izq .eyebrow{color:#7f560c}
 .rs-izq h2{font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(32px,3.3vw,48px);line-height:.98;min-width:0}
 .rs-izq p{margin:0;font-size:17px;line-height:1.6;color:#4a443b}
 .rs-muneco{display:flex;gap:18px;align-items:flex-end}
@@ -358,7 +371,7 @@ footer{background:var(--negro);color:#d6cfc3}
   .barra{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:var(--crema);border-radius:999px;padding:6px;gap:4px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
   .barra a{flex:1;min-height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--negro);text-decoration:none;font-size:15px;transition:background-color .2s ease}
   .barra a.on{background:var(--mostaza);font-weight:800}
-  .barra a.b-pedir{background:var(--rojo);color:#fff;font-weight:800}
+  .barra a.b-pedir{background:#D3131B;color:#fff;font-weight:800}
   .barra a.b-reservar{background:var(--negro);color:var(--crema);font-weight:800}
   body{padding-bottom:84px}
   :root{--barra:76px}
@@ -523,7 +536,7 @@ footer{background:var(--negro);color:#d6cfc3}
 
 <header class="top">
   <div class="wrap">
-    <a class="marca" href="#inicio" aria-label="Burger Hill, inicio"><img src="img/logo-bh.webp" alt="Burger Hill" width="46" height="46"><span>Burger Hill</span></a>
+    <a class="marca" href="#inicio" aria-label="Burger Hill, inicio"><img src="img/logo-bh-320.webp" alt="Burger Hill" width="46" height="46"><span>Burger Hill</span></a>
     <nav class="menu" aria-label="Principal">
       <a href="#bbc">Pola BBC</a>
       <a href="#deportes">Deportes</a>
@@ -546,8 +559,8 @@ footer{background:var(--negro);color:#d6cfc3}
 <section id="inicio" aria-label="Bienvenidos a Burger Hill">
   <div class="escena">
     <div aria-hidden="true" style="position:absolute;inset:0">
-      <img class="slide s1" src="img/terraza.webp" alt="" fetchpriority="high">
-      <img class="slide s2" src="img/pola-bbc.webp" alt="" loading="lazy">
+      <img class="slide s1" src="img/terraza.webp" srcset="img/terraza-480.webp 480w, img/terraza-800.webp 800w, img/terraza.webp 932w" sizes="100vw" alt="" fetchpriority="high">
+      <img class="slide s2" src="img/pola-bbc.webp" srcset="img/pola-bbc-480.webp 480w, img/pola-bbc-960.webp 960w, img/pola-bbc.webp 1400w" sizes="100vw" alt="" loading="lazy">
       <img class="slide s3" src="img/papas.webp" alt="" loading="lazy">
       <div class="velo"></div>
     </div>
@@ -568,7 +581,7 @@ footer{background:var(--negro);color:#d6cfc3}
       </svg>
     </div>
     <div class="revela">
-      <img id="burger" src="img/burger-cut.webp" alt="Smash burger de Burger Hill con cheddar fundido, tocineta y jalapeño" width="813" height="900">
+      <img id="burger" loading="lazy" decoding="async" src="img/burger-cut.webp" srcset="img/burger-cut-480.webp 480w, img/burger-cut.webp 813w" sizes="(max-width:820px) 60vw, 40vw" alt="Smash burger de Burger Hill con cheddar fundido, tocineta y jalapeño" width="813" height="900">
       <div id="revTxt">
         <h2>Smash Hot <span>American</span></h2>
         <p>Ya hace parte de nuestra carta para que la disfrutes y te enchiles con tu parche.</p>
@@ -580,7 +593,7 @@ footer{background:var(--negro);color:#d6cfc3}
 <!-- 2 · Alianza BBC: el brindis -->
 <section id="bbc" aria-labelledby="bbc-t">
   <div class="brindis">
-    <video id="bbcVideo" src="vid/bbc-pola.mp4" poster="vid/bbc-pola-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Pola BBC sirviéndose de la jarra a los vasos"></video>
+    <video id="bbcVideo" data-src="vid/bbc-pola.mp4" data-poster="vid/bbc-pola-poster.webp" muted loop playsinline autoplay preload="none" class="vlazy" aria-label="Pola BBC sirviéndose de la jarra a los vasos"></video>
     <div class="br-txt">
       <p class="eyebrow"><span class="br-live"><i></i>En draft</span><span class="br-alianza">Alianza Burger Hill <span class="por">×</span> BBC</span></p>
       <h2 class="titulo" id="bbc-t">Pa’ que puedas brindar <span>con tu parche</span></h2>
@@ -593,10 +606,10 @@ footer{background:var(--negro);color:#d6cfc3}
 <div class="puente" id="puente" aria-label="Así se vive el parche en Burger Hill">
   <div class="pt-fondo" aria-hidden="true">Salud ★ Gol ★ Parche ★ Salud ★ Gol ★ Parche ★</div>
   <div class="wrap pt-fila">
-    <figure class="ptc ptc1"><img src="img/bbc-brindis.webp" alt="Amigos brindando con pola BBC bajo el aviso de Burger Hill" width="1920" height="1280" loading="lazy" decoding="async"><figcaption>¡Salud, parche!</figcaption></figure>
-    <figure class="ptc ptc2"><img src="img/bbc-mesa.webp" alt="Amigos riendo en la mesa con burgers y jarras de pola BBC" width="1400" height="933" loading="lazy" decoding="async"><figcaption>Jarra pa’l centro</figcaption></figure>
-    <figure class="ptc ptc3"><img src="img/dep-brindis.webp" alt="Parche brindando con pola BBC en una mesa de Burger Hill" width="1500" height="1000" loading="lazy" decoding="async"><figcaption>Brindis de gol</figcaption></figure>
-    <figure class="ptc ptc4"><img src="img/bbc-neon2.webp" alt="Neón de BBC con el logo de Burger Hill" width="1200" height="870" loading="lazy" decoding="async"><figcaption class="ptc-vivo"><i></i>En el grifo hoy</figcaption></figure>
+    <figure class="ptc ptc1"><img src="img/bbc-brindis.webp" srcset="img/bbc-brindis-480.webp 480w, img/bbc-brindis-960.webp 960w, img/bbc-brindis.webp 1920w" sizes="(max-width:820px) 46vw, 24vw" alt="Amigos brindando con pola BBC bajo el aviso de Burger Hill" width="1920" height="1280" loading="lazy" decoding="async"><figcaption>¡Salud, parche!</figcaption></figure>
+    <figure class="ptc ptc2"><img src="img/bbc-mesa.webp" srcset="img/bbc-mesa-480.webp 480w, img/bbc-mesa-960.webp 960w, img/bbc-mesa.webp 1400w" sizes="(max-width:820px) 46vw, 24vw" alt="Amigos riendo en la mesa con burgers y jarras de pola BBC" width="1400" height="933" loading="lazy" decoding="async"><figcaption>Jarra pa’l centro</figcaption></figure>
+    <figure class="ptc ptc3"><img src="img/dep-brindis.webp" srcset="img/dep-brindis-480.webp 480w, img/dep-brindis-960.webp 960w, img/dep-brindis.webp 1500w" sizes="(max-width:820px) 46vw, 24vw" alt="Parche brindando con pola BBC en una mesa de Burger Hill" width="1500" height="1000" loading="lazy" decoding="async"><figcaption>Brindis de gol</figcaption></figure>
+    <figure class="ptc ptc4"><img src="img/bbc-neon2.webp" srcset="img/bbc-neon2-480.webp 480w, img/bbc-neon2.webp 1200w" sizes="(max-width:820px) 46vw, 24vw" alt="Neón de BBC con el logo de Burger Hill" width="1200" height="870" loading="lazy" decoding="async"><figcaption class="ptc-vivo"><i></i>En el grifo hoy</figcaption></figure>
   </div>
 </div>
 
@@ -611,7 +624,7 @@ footer{background:var(--negro);color:#d6cfc3}
       <div class="dep-acciones"><a class="btn btn-mostaza" href="#reservar">Reserva tu mesa pa’l partido</a></div>
     </div>
     <div class="dep-media">
-      <video id="depVideo" src="vid/dep-gol.mp4" poster="vid/dep-gol-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Parche de amigos celebrando un gol y brindando con pola en Burger Hill"></video>
+      <video id="depVideo" data-src="vid/dep-gol.mp4" data-poster="vid/dep-gol-poster.webp" muted loop playsinline autoplay preload="none" class="vlazy" aria-label="Parche de amigos celebrando un gol y brindando con pola en Burger Hill"></video>
       <div class="dep-marcador" aria-hidden="true">
         <span class="dm-vivo"><i></i>EN VIVO</span>
         <span class="dm-eq">BURGER HILL</span><b>VS</b><span class="dm-eq">TU PARCHE</span>
@@ -625,7 +638,7 @@ footer{background:var(--negro);color:#d6cfc3}
 <!-- Antojo: video de la burger recién hecha -->
 <section id="antojo" class="antojo" aria-label="Burger recién salida de la plancha">
   <div class="wrap">
-    <div class="antojo-vid"><video id="avVideo" src="vid/burger.mp4" poster="vid/burger-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Smash burger con cheddar fundido, tocineta y humo saliendo"></video></div>
+    <div class="antojo-vid"><video id="avVideo" data-src="vid/burger.mp4" data-poster="vid/burger-poster.webp" muted loop playsinline autoplay preload="none" class="vlazy" aria-label="Smash burger con cheddar fundido, tocineta y humo saliendo"></video></div>
     <div class="antojo-txt">
       <p class="eyebrow">Recién salida de la plancha</p>
       <h2>¡No olvides esta <span>nueva creación!</span></h2>
@@ -638,7 +651,7 @@ footer{background:var(--negro);color:#d6cfc3}
 <section id="ninos" class="bloque">
   <div class="wrap">
     <div class="ninos-hero" id="ninosHero">
-      <img src="img/ninos-papa.webp" alt="Papá e hija jugando futbolín en Burger Hill" width="1800" height="1200" loading="lazy" decoding="async">
+      <img src="img/ninos-papa.webp" srcset="img/ninos-papa-480.webp 480w, img/ninos-papa-960.webp 960w, img/ninos-papa.webp 1800w" sizes="(max-width:820px) 92vw, 64vw" alt="Papá e hija jugando futbolín en Burger Hill" width="1800" height="1200" loading="lazy" decoding="async">
       <div class="ninos-hero-txt">
         <p class="eyebrow">Plan en familia</p>
         <h2 class="titulo">Entretenimiento pa’ tus hijos, <span>pa’ que comas tranquilo</span></h2>
@@ -646,9 +659,9 @@ footer{background:var(--negro);color:#d6cfc3}
       </div>
     </div>
     <div class="ninos-gal" id="ninosGal">
-      <figure class="n-a"><img src="img/ninos-nina.webp" alt="Niña feliz jugando futbolín" width="1300" height="867" loading="lazy" decoding="async"><figcaption>Futbolín pa’ los cracks</figcaption></figure>
-      <figure class="n-b"><img src="img/ninos-peluches.webp" alt="Niña jugando en la máquina de peluches" width="1300" height="867" loading="lazy" decoding="async"><figcaption>Máquina de peluches</figcaption></figure>
-      <figure class="n-c"><img src="img/ninos-dibujo.webp" alt="Niño dibujando en el tablero de Burger Hill" width="900" height="1350" loading="lazy" decoding="async"><figcaption>Zona de dibujo</figcaption></figure>
+      <figure class="n-a"><img src="img/ninos-nina.webp" srcset="img/ninos-nina-480.webp 480w, img/ninos-nina-960.webp 960w, img/ninos-nina.webp 1300w" sizes="(max-width:820px) 92vw, 38vw" alt="Niña feliz jugando futbolín" width="1300" height="867" loading="lazy" decoding="async"><figcaption>Futbolín pa’ los cracks</figcaption></figure>
+      <figure class="n-b"><img src="img/ninos-peluches.webp" srcset="img/ninos-peluches-480.webp 480w, img/ninos-peluches-960.webp 960w, img/ninos-peluches.webp 1300w" sizes="(max-width:820px) 46vw, 30vw" alt="Niña jugando en la máquina de peluches" width="1300" height="867" loading="lazy" decoding="async"><figcaption>Máquina de peluches</figcaption></figure>
+      <figure class="n-c"><img src="img/ninos-dibujo.webp" srcset="img/ninos-dibujo-480.webp 480w, img/ninos-dibujo.webp 900w" sizes="(max-width:820px) 46vw, 30vw" alt="Niño dibujando en el tablero de Burger Hill" width="900" height="1350" loading="lazy" decoding="async"><figcaption>Zona de dibujo</figcaption></figure>
     </div>
     <div class="dos ninos-info">
       <div class="juguete">
@@ -656,7 +669,7 @@ footer{background:var(--negro);color:#d6cfc3}
       </div>
       <div class="combos">
       <article class="combo">
-        <img src="img/combo-campeones.webp" alt="Combo de Campeones: hamburguesa de queso y tocineta con papas y jugo" width="1200" height="900" loading="lazy" style="object-position:32% 60%">
+        <img src="img/combo-campeones.webp" srcset="img/combo-campeones-480.webp 480w, img/combo-campeones.webp 1200w" sizes="(max-width:820px) 92vw, 200px" alt="Combo de Campeones: hamburguesa de queso y tocineta con papas y jugo" width="1200" height="900" loading="lazy" style="object-position:32% 60%">
         <div><span class="tag">Menú infantil</span><h3>Combo de Campeones</h3><p>Hamburguesa de 90 g de queso y tocineta, papas y jugo Del Valle.</p></div>
       </article>
       <article class="combo">
@@ -686,7 +699,7 @@ footer{background:var(--negro);color:#d6cfc3}
       </div>
     </div>
     <div class="tv-media">
-      <div class="tv-marco"><video id="tvVideo" src="vid/tinto.mp4" poster="vid/tinto-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Copa de tinto de verano con hielo, bien fría"></video></div>
+      <div class="tv-marco"><video id="tvVideo" data-src="vid/tinto.mp4" data-poster="vid/tinto-poster.webp" muted loop playsinline autoplay preload="none" class="vlazy" aria-label="Copa de tinto de verano con hielo, bien fría"></video></div>
       <div class="tv-sello" aria-hidden="true">
         <svg viewBox="0 0 150 150"><defs><path id="tvCirc" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text><textPath href="#tvCirc">Tinto de verano · bien frío · pa’ la mesa ·</textPath></text></svg>
         <b>Pa’l<br>chisme</b>
@@ -719,22 +732,22 @@ footer{background:var(--negro);color:#d6cfc3}
     <div class="wrap">
       <div class="vibes-cab">
         <div class="texto">
-          <img src="img/vibes-logo.webp" alt="Burger Vibes Festival" width="1400" height="922" loading="lazy" style="width:min(460px,100%)">
+          <img src="img/vibes-logo.webp" srcset="img/vibes-logo-480.webp 480w, img/vibes-logo-960.webp 960w, img/vibes-logo.webp 1400w" sizes="(max-width:820px) 92vw, 460px" alt="Burger Vibes Festival" width="1400" height="922" loading="lazy" style="width:min(460px,100%)">
           <p class="lead" style="color:#d6cfc3">Creamos este festival hamburguesero para que una vez al año puedas parchártelo con tus amigos y familia.</p>
           <div style="display:flex;flex-wrap:wrap;gap:12px">
             <a class="btn" style="background:var(--rosa);color:var(--negro)" href="https://wa.me/573053993947?text=Hola%20Burger%20Hill%2C%20quiero%20ser%20patrocinador%20del%20Festival%20Burger%20Vibes.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20participar%3F" target="_blank" rel="noopener">Quiero ser patrocinador <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn" style="background:var(--lima);color:var(--negro)" href="https://www.instagram.com/burgervibes.mzl/" target="_blank" rel="noopener">Sigue a @burgervibes.mzl</a>
           </div>
         </div>
-        <img src="img/vibes-mascota.webp" alt="Mascota de Burger Vibes: una burger con gorra, gafas y grabadora" width="609" height="356" loading="lazy" style="width:100%;max-width:520px;justify-self:center">
+        <img src="img/vibes-mascota.webp" srcset="img/vibes-mascota-480.webp 480w, img/vibes-mascota.webp 609w" sizes="(max-width:820px) 50vw, 25vw" alt="Mascota de Burger Vibes: una burger con gorra, gafas y grabadora" width="609" height="356" loading="lazy" style="width:100%;max-width:520px;justify-self:center">
       </div>
       <div class="galeria">
-        <figure class="g1"><img src="img/vibes-burger.webp" alt="Asistente sonriendo con su burger en Burger Vibes" loading="lazy"></figure>
-        <figure class="g2"><img src="img/vibes-comiendo.webp" alt="Pareja comiendo burger y papas en el festival" loading="lazy"></figure>
-        <figure class="g3"><img src="img/vibes-pareja.webp" alt="Pareja con gorras de Burger Vibes junto al mural Vibes" loading="lazy"></figure>
-        <figure class="g4"><img src="img/vibes-noche.webp" alt="El festival de noche con banderines y luces" loading="lazy" style="object-position:50% 70%"></figure>
-        <figure class="g5"><img src="img/vibes-tarima.webp" alt="Niña en hombros frente a la tarima de Burger Vibes" loading="lazy" style="object-position:50% 30%"></figure>
-        <figure class="g6"><img src="img/vibes-ninos.webp" alt="Niños jugando futbolín en el festival" loading="lazy"></figure>
+        <figure class="g1"><img src="img/vibes-burger.webp" srcset="img/vibes-burger-480.webp 480w, img/vibes-burger.webp 667w" sizes="(max-width:820px) 50vw, 25vw" alt="Asistente sonriendo con su burger en Burger Vibes" loading="lazy"></figure>
+        <figure class="g2"><img src="img/vibes-comiendo.webp" srcset="img/vibes-comiendo-480.webp 480w, img/vibes-comiendo.webp 1000w" sizes="(max-width:820px) 92vw, 34vw" alt="Pareja comiendo burger y papas en el festival" loading="lazy"></figure>
+        <figure class="g3"><img src="img/vibes-pareja.webp" srcset="img/vibes-pareja-480.webp 480w, img/vibes-pareja.webp 667w" sizes="(max-width:820px) 50vw, 25vw" alt="Pareja con gorras de Burger Vibes junto al mural Vibes" loading="lazy"></figure>
+        <figure class="g4"><img src="img/vibes-noche.webp" srcset="img/vibes-noche-480.webp 480w, img/vibes-noche.webp 667w" sizes="(max-width:820px) 50vw, 25vw" alt="El festival de noche con banderines y luces" loading="lazy" style="object-position:50% 70%"></figure>
+        <figure class="g5"><img src="img/vibes-tarima.webp" srcset="img/vibes-tarima-480.webp 480w, img/vibes-tarima.webp 667w" sizes="(max-width:820px) 50vw, 25vw" alt="Niña en hombros frente a la tarima de Burger Vibes" loading="lazy" style="object-position:50% 30%"></figure>
+        <figure class="g6"><img src="img/vibes-ninos.webp" srcset="img/vibes-ninos-480.webp 480w, img/vibes-ninos.webp 667w" sizes="(max-width:820px) 50vw, 25vw" alt="Niños jugando futbolín en el festival" loading="lazy"></figure>
       </div>
     </div>
   </div>
@@ -887,7 +900,7 @@ footer{background:var(--negro);color:#d6cfc3}
 <footer id="pedir">
   <div class="wrap pie">
     <div class="pie-marca">
-      <div class="rodar"><img src="img/logo-bh.webp" alt="Burger Hill" width="116" height="116" loading="lazy"></div>
+      <div class="rodar"><img src="img/logo-bh-320.webp" alt="Burger Hill" width="116" height="116" loading="lazy"></div>
       <span class="cooper" style="font-size:22px;color:var(--mostaza)">¡El parche de los amigos!</span>
     </div>
     <div class="pie-cols">
@@ -921,6 +934,15 @@ footer{background:var(--negro);color:#d6cfc3}
 
 <button class="pc" id="pc" type="button" aria-label="Ver en pantalla completa" title="Pantalla completa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 
+<script>
+(function(){
+  var vs = [].slice.call(document.querySelectorAll('video.vlazy[data-src]'));
+  function cargar(v){ if (v.dataset.poster) { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); } if (!v.dataset.src) return; v.src = v.dataset.src; v.removeAttribute('data-src'); v.preload = 'auto'; if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); return; } var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  if (!('IntersectionObserver' in window)) { vs.forEach(cargar); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { cargar(e.target); io.unobserve(e.target); } }); }, {rootMargin:'400px 0px'});
+  vs.forEach(function(v){ io.observe(v); });
+})();
+</script>
 <script>
 (function () {
   var c = function (x) { return Math.max(0, Math.min(1, x)); };
@@ -1020,7 +1042,7 @@ footer{background:var(--negro);color:#d6cfc3}
       var x = dia(i), wd = x.getDay(), off = bloqueado(wd);
       var top = i === 0 ? 'Hoy' : (i === 1 ? 'Mañana' : DIAS[wd]);
       var b = chip('<span class="t">' + top + '</span><span class="n">' + x.getDate() + '</span><span class="m">' + (off ? 'Sin reservas' : MESES[x.getMonth()]) + '</span>', i === rs.dia, function () { rs.dia = i; rs.hora = null; pintar(); }, ' dia');
-      b.setAttribute('aria-label', DIAS_L[wd] + ' ' + x.getDate() + ' de ' + MESES_L[x.getMonth()] + (off ? ': no se reciben reservas' : ''));
+      b.insertAdjacentHTML('beforeend', '<span class="vh"> (' + DIAS_L[wd] + ' ' + x.getDate() + ' de ' + MESES_L[x.getMonth()] + (off ? ', no se reciben reservas' : '') + ')</span>');
       if (off) { b.disabled = true; b.title = 'Viernes y sábados no recibimos reservas'; }
       cont.appendChild(b);
     })(i);
