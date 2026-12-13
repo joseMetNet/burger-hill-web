@@ -5,7 +5,8 @@ declare(strict_types=1);
 
 function bh_sqlite(string $ruta): PDO {
     $nueva = !is_file($ruta);
-    $pdo = new PDO('sqlite:' . $ruta, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+    $op = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC];
+    $pdo = class_exists('Pdo\\Sqlite') ? PDO::connect('sqlite:' . $ruta, null, null, $op) : new PDO('sqlite:' . $ruta, null, null, $op);
     $pdo->exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 3000');
     // Funciones de MySQL que usa el panel
     $f = [
@@ -16,7 +17,7 @@ function bh_sqlite(string $ruta): PDO {
         'HOUR' => [fn($t) => $t === null ? null : (int)substr($t, 0, 2), 1],
         'DATEDIFF' => [fn($a, $b) => ($a === null || $b === null) ? null : (int)round((strtotime(substr($a, 0, 10)) - strtotime(substr($b, 0, 10))) / 86400), 2],
     ];
-    foreach ($f as $n => [$fn, $args]) $pdo->sqliteCreateFunction($n, $fn, $args);
+    foreach ($f as $n => [$fn, $args]) method_exists($pdo, 'createFunction') ? $pdo->createFunction($n, $fn, $args) : $pdo->sqliteCreateFunction($n, $fn, $args);
     $pdo->exec("CREATE TABLE IF NOT EXISTS reservas (id INTEGER PRIMARY KEY AUTOINCREMENT, codigo TEXT NOT NULL UNIQUE, creado TEXT NOT NULL, actualizado TEXT, actualizado_por TEXT,
         sede TEXT NOT NULL, fecha TEXT NOT NULL, hora TEXT NOT NULL, personas INTEGER NOT NULL, ocasion TEXT, nombre TEXT, estado TEXT NOT NULL DEFAULT 'pendiente', nota_interna TEXT, ip_hash TEXT)");
     $pdo->exec("CREATE TABLE IF NOT EXISTS resenas (id INTEGER PRIMARY KEY AUTOINCREMENT, codigo TEXT NOT NULL UNIQUE, creado TEXT NOT NULL, sede TEXT NOT NULL, estrellas INTEGER NOT NULL,
