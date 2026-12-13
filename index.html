@@ -533,6 +533,7 @@ footer{background:var(--negro);color:#d6cfc3}
 @media (max-width:900px){.dep-grid{grid-template-columns:1fr;gap:28px;padding-bottom:64px}.dep-media{order:-1;transform:none;aspect-ratio:4/3;border-radius:22px}.dep-marcador{top:10px;left:10px;right:10px;font-size:12px;padding:6px 10px;gap:6px}.dep-marcador b{font-size:18px}.dm-vivo{font-size:10px;padding:3px 7px}.dep-txt .titulo{font-size:clamp(38px,10.5vw,60px)}}
 @media (prefers-reduced-motion:reduce){.dep-media video,.dep-gol,.dep-cinta-in,.dm-vivo i{animation:none}}
 </style>
+<script src="js/analytics.js" defer></script>
 </head>
 <body>
 
@@ -1009,6 +1010,14 @@ footer{background:var(--negro);color:#d6cfc3}
   barra.forEach(function (a) { a.addEventListener('click', function () { bloqueo = Date.now() + 900; barra.forEach(function (x) { x.classList.toggle('on', x === a); }); }); });
   spy();
 
+  // ===== Registro en el panel administrativo (BanaHosting). En Vercel no hay servidor: no se envía nada =====
+  var nuevoCodigo = function (l) { var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = l; for (var i = 0; i < 6; i++) r += c.charAt(Math.floor(Math.random() * c.length)); return r; };
+  function guardarEnPanel(ruta, datos) {
+    if (/\.vercel\.app$/.test(location.hostname) || !window.fetch) return;
+    try { fetch(ruta, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) }).catch(function () {}); } catch (e) {}
+  }
+  var ymd = function (x) { return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+
   // ===== Reserva de mesa (viernes y sábados bloqueados) =====
   var DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
   var DIAS_L = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -1029,7 +1038,7 @@ footer{background:var(--negro);color:#d6cfc3}
     for (var t = hz[0]; t <= hz[1] - 60; t += 30) if (t >= min) out.push(t);
     return out;
   };
-  var rs = { sede: 'palo', dia: -1, hora: null, pax: 2, ocasion: '' };
+  var rs = { sede: 'palo', dia: -1, hora: null, pax: 2, ocasion: '', codigo: '', firma: '' };
   for (var i = 0; i < 14; i++) { if (!bloqueado(dia(i).getDay()) && horasDe('palo', i).length) { rs.dia = i; break; } }
   var $ = function (id) { return document.getElementById(id); };
   function chip(txt, on, fn, extra) {
@@ -1062,9 +1071,11 @@ footer{background:var(--negro);color:#d6cfc3}
     $('rsDia').textContent = diaTxt; $('rsHoraTxt').textContent = rs.hora != null ? t12(rs.hora) : 'Elige una hora';
     $('rsPaxTxt').textContent = paxTxt; $('rsSedeTxt').textContent = sede.n;
     var nombre = $('rsNombre').value.trim();
+    var firma = [rs.sede, rs.dia, rs.hora, rs.pax, rs.ocasion, nombre].join('|');
+    if (firma !== rs.firma) { rs.firma = firma; rs.codigo = nuevoCodigo('R'); }
     var msg = ['¡Hola Burger Hill ' + sede.n + '! Quiero reservar una mesa:', '', '• Sede: ' + sede.n, '• Día: ' + diaTxt,
       '• Hora: ' + (rs.hora != null ? t12(rs.hora) : '—'), '• Personas: ' + paxTxt, '• Ocasión: ' + (rs.ocasion || 'Sin ocasión especial'),
-      '• A nombre de: ' + (nombre || '(sin nombre)'), '', 'Reserva hecha desde la página web. ¿Me confirman, por favor?'].join('\n');
+      '• A nombre de: ' + (nombre || '(sin nombre)'), '• Código web: #' + rs.codigo, '', 'Reserva hecha desde la página web. ¿Me confirman, por favor?'].join('\n');
     var btn = $('rsEnviar'), listo = rs.hora != null;
     btn.setAttribute('aria-disabled', listo ? 'false' : 'true');
     btn.href = listo ? 'https://wa.me/' + sede.wa + '?text=' + encodeURIComponent(msg) : '#';
@@ -1074,11 +1085,14 @@ footer{background:var(--negro);color:#d6cfc3}
   $('rsMas').addEventListener('click', function () { rs.pax = Math.min(20, rs.pax + 1); pintar(); });
   $('rsNombre').addEventListener('input', pintar);
   $('rsForm').addEventListener('submit', function (e) { e.preventDefault(); });
-  $('rsEnviar').addEventListener('click', function (e) { if (this.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+  $('rsEnviar').addEventListener('click', function (e) {
+    if (this.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+    guardarEnPanel('api/reserva.php', { codigo: rs.codigo, sede: rs.sede, fecha: ymd(dia(rs.dia)), hora: rs.hora, personas: rs.pax, ocasion: rs.ocasion, nombre: $('rsNombre').value.trim() });
+  });
   pintar();
 
   // Buzón del parche
-  var bz = { sede: 'palo', est: 0, nps: null };
+  var bz = { sede: 'palo', est: 0, nps: null, codigo: nuevoCodigo('O') };
   var ETQ = ['Toca las estrellas', 'Nos fue mal 😕', 'Regular', 'Bien', '¡Muy bien!', '¡Brutal! 🔥'];
   var BZ_WA = { palo: ['Palogrande', '573053993947'], flo: ['La Florida', '573123588258'] };
   function bzPintar() {
@@ -1101,7 +1115,10 @@ footer{background:var(--negro);color:#d6cfc3}
   document.querySelectorAll('#bzNps button').forEach(function (b) { b.addEventListener('click', function () { bz.nps = +b.dataset.v; bzPintar(); }); });
   ['bzComentario', 'bzNombre', 'bzContacto'].forEach(function (id) { $(id).addEventListener('input', bzPintar); });
   $('bzForm').addEventListener('submit', function (e) { e.preventDefault(); });
-  $('bzEnviar').addEventListener('click', function (e) { if (this.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+  $('bzEnviar').addEventListener('click', function (e) {
+    if (this.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+    guardarEnPanel('api/opinion.php', { codigo: bz.codigo, sede: bz.sede, estrellas: bz.est, nps: bz.nps, comentario: $('bzComentario').value.trim(), nombre: $('bzNombre').value.trim(), contacto: $('bzContacto').value.trim() });
+  });
   bzPintar();
 
   // Pantalla completa
