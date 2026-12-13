@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 if (!defined('BH')) define('BH', true);
+ini_set('display_errors', '0');   // los errores van al registro del servidor, nunca a la pantalla
+ini_set('log_errors', '1');
 
 function bh_config(): array {
     static $cfg = null;
