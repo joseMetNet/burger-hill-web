@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $usuarios = db()->query("SELECT * FROM usuarios ORDER BY rol = 'super' DESC, usuario")->fetchAll();
 $accesos = db()->query('SELECT * FROM accesos ORDER BY id DESC LIMIT 25')->fetchAll();
-$fallidos = (int)db()->query('SELECT COUNT(*) FROM accesos WHERE exito = 0 AND creado >= NOW() - INTERVAL 1 DAY')->fetchColumn();
+$fallidos = (int)db()->query("SELECT COUNT(*) FROM accesos WHERE exito = 0 AND creado >= '" . date('Y-m-d H:i:s', time() - 86400) . "'")->fetchColumn();
 $selRol = fn(string $act) => '<select name="rol">' . implode('', array_map(fn($k, $t) => '<option value="' . $k . '"' . ($act === $k ? ' selected' : '') . '>' . $t . '</option>', array_keys(roles()), roles())) . '</select>';
 $selSede = fn(string $act) => '<select name="sede"><option value="todas">Ambas sedes</option>' . implode('', array_map(fn($k, $t) => '<option value="' . $k . '"' . ($act === $k ? ' selected' : '') . '>' . $t . '</option>', array_keys(sedes()), sedes())) . '</select>';
 

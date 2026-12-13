@@ -39,6 +39,7 @@ cabecera('Google Analytics', 'analytics.php');
 <?php elseif ($gaError): ?>
   <p class="aviso error">No se pudieron traer los datos de Google Analytics: <?= e($gaError) ?></p>
 <?php else: $conv = $ga['sesiones'] ? (($ga['eventos']['pedir_domicilio'] ?? 0) + ($ga['eventos']['reserva_enviada'] ?? 0)) / $ga['sesiones'] * 100 : 0; ?>
+  <?php if (ga4_demo()): ?><p class="aviso alerta-suave">Cifras de ejemplo para ver el tablero. Al conectar la propiedad real de Google Analytics aquí salen los datos de verdad.</p><?php endif; ?>
   <p class="sub">Del <?= date('d/m/Y', strtotime($r['desde'])) ?> al <?= date('d/m/Y', strtotime($r['hasta'])) ?> · Se compara con el periodo anterior de la misma duración.</p>
   <div class="kpis">
     <div><b><?= num($ga['usuarios']) ?></b><span>Visitantes</span><?= $delta($ga['usuarios'], $ga['ant']['usuarios']) ?></div>

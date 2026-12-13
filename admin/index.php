@@ -14,7 +14,7 @@ $st = db()->prepare("SELECT COUNT(*) FROM reservas WHERE estado = 'pendiente' AN
 $st->execute($sedes); $porConfirmar = (int)$st->fetchColumn();
 
 if ($super) {
-    $r = db()->query("SELECT COUNT(*) n, AVG(estrellas) prom, SUM(atendida = 0 AND estrellas <= 3) alerta FROM resenas WHERE creado >= CURDATE() - INTERVAL 29 DAY")->fetch();
+    $r = db()->query("SELECT COUNT(*) n, AVG(estrellas) prom, SUM(atendida = 0 AND estrellas <= 3) alerta FROM resenas WHERE DATE(creado) >= '" . date('Y-m-d', strtotime('-29 days')) . "'")->fetch();
     $sinAtender = (int)db()->query('SELECT COUNT(*) FROM resenas WHERE atendida = 0 AND estrellas <= 3')->fetchColumn();
     $ga = null;
     if (ga4_configurado()) { try { $ga = ga4_tablero(date('Y-m-d', strtotime('-29 days')), date('Y-m-d')); } catch (Throwable $ex) { registrar_error('GA4: ' . $ex->getMessage()); } }

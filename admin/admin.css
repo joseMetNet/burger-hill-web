@@ -30,6 +30,8 @@ h3 small{font-weight:500;text-transform:none;letter-spacing:0}
 .salir button{background:none;border:1px solid #444;color:var(--crema);border-radius:999px;padding:7px 14px;cursor:pointer;font:600 13px 'Inter',sans-serif}
 .salir button:hover{border-color:var(--rojo);background:var(--rojo)}
 
+.demo-aviso{background:var(--mostaza);color:var(--negro);text-align:center;font-size:13px;padding:7px 14px}
+
 /* botones */
 .btn,.btn-sec,.btn-mini{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font:700 14px 'Inter',sans-serif;cursor:pointer;text-decoration:none;border:2px solid var(--negro);white-space:nowrap}
 .btn{background:var(--negro);color:var(--crema);padding:10px 20px}

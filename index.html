@@ -1010,10 +1010,10 @@ footer{background:var(--negro);color:#d6cfc3}
   barra.forEach(function (a) { a.addEventListener('click', function () { bloqueo = Date.now() + 900; barra.forEach(function (x) { x.classList.toggle('on', x === a); }); }); });
   spy();
 
-  // ===== Registro en el panel administrativo (BanaHosting). En Vercel no hay servidor: no se envía nada =====
+  // ===== Registro en el panel administrativo (BanaHosting). En la versión de Vercel no hay servidor: no se envía nada =====
   var nuevoCodigo = function (l) { var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = l; for (var i = 0; i < 6; i++) r += c.charAt(Math.floor(Math.random() * c.length)); return r; };
   function guardarEnPanel(ruta, datos) {
-    if (/\.vercel\.app$/.test(location.hostname) || !window.fetch) return;
+    if (location.hostname === 'burger-hill-web.vercel.app' || !window.fetch) return;
     try { fetch(ruta, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) }).catch(function () {}); } catch (e) {}
   }
   var ymd = function (x) { return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };

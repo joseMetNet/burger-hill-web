@@ -104,6 +104,7 @@ function cabecera(string $titulo, string $activo = '', bool $refrescar = false):
         echo '</nav><div class="quien"><a href="cuenta.php" title="Mi cuenta"><b>' . e($u['nombre'] ?: $u['usuario']) . '</b><small>' . e(roles()[$u['rol']] ?? '') . '</small></a>'
             . '<form method="post" action="salir.php" class="salir">' . csrf_campo() . '<button type="submit">Salir</button></form></div></header>';
     }
+    if (es_demo()) echo '<div class="demo-aviso" role="note"><b>Ambiente de demostración</b> · Los datos son inventados y se reinician solos. Lo que pruebes aquí no llega a Burger Hill.</div>';
     echo '<main class="wrap">';
 }
 function pie(): void { echo '</main></body></html>'; }

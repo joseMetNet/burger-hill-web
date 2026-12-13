@@ -3,7 +3,10 @@
    Sin librerías externas: firma el JWT con OpenSSL y llama la API con cURL. */
 declare(strict_types=1);
 
+function ga4_demo(): bool { return es_demo() && empty(bh_config()['ga4']['property_id']); }
+
 function ga4_configurado(): bool {
+    if (ga4_demo()) return true;
     $g = bh_config()['ga4'] ?? [];
     return !empty($g['property_id']) && !empty($g['credenciales']);
 }
@@ -72,6 +75,7 @@ function ga4_eventos(): array {
 
 /* Todas las cifras del tablero entre dos fechas (con caché de 1 hora) */
 function ga4_tablero(string $desde, string $hasta): array {
+    if (ga4_demo()) { require_once __DIR__ . '/sqlite.php'; return bh_demo_ga($desde, $hasta); }
     $clave = 'ga4_' . $desde . '_' . $hasta;
     if ($c = cache_get($clave)) return $c;
     $rango = [['startDate' => $desde, 'endDate' => $hasta]];

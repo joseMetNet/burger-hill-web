@@ -48,8 +48,9 @@ if ($dias <= 62) {
     for ($t = strtotime($r['desde']); $t <= strtotime($r['hasta']); $t += 86400) $serie[date('d/m', $t)] = (int)($m[date('Y-m-d', $t)] ?? 0);
     $serieTit = 'Reservas por día';
 } elseif ($dias <= 200) {
-    $st = db()->prepare("SELECT DATE_SUB($campo, INTERVAL WEEKDAY($campo) DAY) d, COUNT(*) n FROM reservas $where AND estado <> 'cancelada' GROUP BY d ORDER BY d"); $st->execute($a);
-    $serie = []; foreach ($st->fetchAll() as $f) $serie[date('d/m', strtotime($f['d']))] = (int)$f['n'];
+    $st = db()->prepare("SELECT $campo d, COUNT(*) n FROM reservas $where AND estado <> 'cancelada' GROUP BY d ORDER BY d"); $st->execute($a);
+    $serie = [];
+    foreach ($st->fetchAll() as $f) { $lunes = date('d/m', strtotime($f['d'] . ' -' . ((int)date('N', strtotime($f['d'])) - 1) . ' days')); $serie[$lunes] = ($serie[$lunes] ?? 0) + (int)$f['n']; }
     $serieTit = 'Reservas por semana (inicia lunes)';
 } else {
     $st = db()->prepare("SELECT DATE_FORMAT($campo, '%Y-%m') d, COUNT(*) n FROM reservas $where AND estado <> 'cancelada' GROUP BY d ORDER BY d"); $st->execute($a);

@@ -23,10 +23,17 @@ function bh_config(): array {
     return $cfg;
 }
 
+function es_sqlite(): bool { return (bh_config()['db']['driver'] ?? 'mysql') === 'sqlite'; }
+function es_demo(): bool { return !empty(bh_config()['demo']); }
+
 function db(): PDO {
     static $pdo = null;
     if ($pdo) return $pdo;
     $c = bh_config()['db'];
+    if (es_sqlite()) {   // solo para el ambiente de demostración
+        require_once __DIR__ . '/sqlite.php';
+        return $pdo = bh_sqlite($c['ruta']);
+    }
     $pdo = new PDO(
         'mysql:host=' . $c['host'] . ';dbname=' . $c['nombre'] . ';charset=utf8mb4',
         $c['usuario'], $c['clave'],
@@ -145,7 +152,7 @@ function limite_ok(string $tipo, int $max, int $segundos, ?string $clave = null)
 }
 function limite_registrar(string $tipo, ?string $clave = null): void {
     db()->prepare('INSERT INTO intentos (tipo, clave, creado) VALUES (?, ?, ?)')->execute([$tipo, $clave ?? ip_hash(), ahora()]);
-    if (random_int(1, 50) === 1) db()->exec("DELETE FROM intentos WHERE creado < NOW() - INTERVAL 2 DAY");
+    if (random_int(1, 50) === 1) db()->prepare('DELETE FROM intentos WHERE creado < ?')->execute([date('Y-m-d H:i:s', time() - 2 * 86400)]);
 }
 
 /* Caché simple en la base de datos */
