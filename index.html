@@ -76,7 +76,10 @@ section{position:relative}
 .hero h1{font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(50px,8vw,116px);line-height:.9;letter-spacing:-.01em;max-width:950px}
 .hero h1 span{color:var(--mostaza)}
 .hero .acciones{display:flex;flex-wrap:wrap;gap:12px}
-.pista{position:absolute;bottom:28px;left:24px;font-family:Antonio,sans-serif;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.pista{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:6px;font-family:Antonio,sans-serif;font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--crema)}
+.pista i{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--mostaza);border-radius:50%;color:var(--mostaza);font-style:normal;animation:pista 1.6s ease-in-out infinite}
+@keyframes pista{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.pista i{animation:none}}
 .estado{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;border:1.5px solid rgba(243,238,230,.3);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;letter-spacing:.04em}
 .estado i{width:9px;height:9px;border-radius:50%;background:var(--verde)}
 .circulo{position:absolute;z-index:3;left:50%;bottom:0;width:2800px;height:2800px;margin-left:-1400px;margin-bottom:-1400px;border-radius:50%;background:var(--crema);transform:scale(0);will-change:transform}
@@ -575,7 +578,7 @@ footer{background:var(--negro);color:#d6cfc3}
         <a class="btn btn-mostaza" href="https://burgerhill.bibisoft.co/tienda/productos" target="_blank" rel="noopener">Pedir ahora</a>
         <a class="btn btn-crema" href="#reservar">Reservar mesa</a>
       </div>
-      <span class="pista" aria-hidden="true">Baja para darle el primer mordisco ↓</span>
+      <span class="pista" aria-hidden="true"><i>↓</i>Desliza pa’ conocernos</span>
     </div>
     <div class="circulo" id="circulo" aria-hidden="true">
       <svg viewBox="0 0 2800 2800">
