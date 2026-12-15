@@ -11,7 +11,7 @@ El zip trae:
 ## Qué hace el panel
 
 - Cada vez que alguien toca **Reservar por WhatsApp** o **Enviar mi opinión** en la página, además de abrir WhatsApp como siempre, la reserva o la opinión queda guardada en la base de datos. La reserva lleva un **código web** (ej. `#R7K2Q9`) que también aparece en el mensaje de WhatsApp, para ubicarla fácil.
-- **https://SU-DOMINIO/admin/** pide usuario y contraseña. Hay dos roles:
+- **https://burger-hill.com/admin/** pide usuario y contraseña. Hay dos roles:
   - **Super administrador**: ve Reseñas (histórico y dashboard), Reservas (histórico y dashboard), Google Analytics y Usuarios.
   - **Operario de tienda**: solo ve las reservas (hoy, próximas y pasadas) y les cambia el estado. Se le puede limitar a una sede.
 
@@ -40,11 +40,11 @@ No hay que importar nada: el panel crea las tablas solo la primera vez.
 
 1. Administrador de archivos → `public_html`. Si hay un sitio anterior, comprímalo, descargue la copia y bórrelo (no toque `cgi-bin` ni `.well-known`).
 2. Suba el zip, extráigalo y mueva **todo el contenido** de la carpeta `public_html` del zip a su `public_html` (incluido `.htaccess`; active «Mostrar archivos ocultos» en Configuración).
-3. Abra su dominio. Si no aparece el candado: cPanel → **SSL/TLS Status** → «Run AutoSSL». El panel solo debe usarse con el candado (https).
+3. Abra https://burger-hill.com. Si no aparece el candado: cPanel → **SSL/TLS Status** → «Run AutoSSL». El panel solo debe usarse con el candado (https).
 
 ## 5. Crear el super administrador
 
-1. Abra **https://SU-DOMINIO/admin/**. La primera vez lo lleva a «Crear el super administrador».
+1. Abra **https://burger-hill.com/admin/**. La primera vez lo lleva a «Crear el super administrador».
 2. Escriba la `clave_instalacion`, su nombre, un usuario y una contraseña de al menos 10 caracteres con letras y números.
 3. Listo. En **Usuarios** cree los operarios de cada sede (rol «Operario de tienda» y la sede que les corresponde).
 
