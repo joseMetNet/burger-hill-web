@@ -548,8 +548,8 @@ footer{background:var(--negro);color:#d6cfc3}
     <nav class="menu" aria-label="Principal">
       <a href="#bbc">Pola BBC</a>
       <a href="#deportes">Deportes</a>
-      <a href="#ninos">Niños</a>
-      <a href="#vinito">Tinto</a>
+      <a href="#ninos">Hijos</a>
+      <a href="#vinito">Vino</a>
       <a href="#musica">Música</a>
       <a href="#vibes">Burger Vibes</a>
       <a href="#reservar">Reservar</a>
@@ -915,7 +915,7 @@ footer{background:var(--negro);color:#d6cfc3}
       <div>
         <h3>Palogrande</h3>
         <p>Cl. 63 #23c-68 · Terraza</p>
-        <p>Lun–jue 4:00–9:30 p. m. · Vie–sáb 12:00–10:30 p. m. · Dom 12:00–9:30 p. m.</p>
+        <p>Lun–jue 4:00–9:30 p. m. · Vie 4:00–10:30 p. m. · Sáb 12:00–10:30 p. m. · Dom 12:00–9:30 p. m.</p>
         <a class="wa" href="https://wa.me/573053993947" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>WhatsApp 305 399 3947</a>
       </div>
       <div>
@@ -980,7 +980,7 @@ footer{background:var(--negro);color:#d6cfc3}
 
   // Estado en vivo de las dos sedes (fijo en el encabezado)
   var HOR = {
-    estPalo: { n: 'Palogrande', h: function (wd) { return wd >= 1 && wd <= 4 ? [960, 1290] : (wd === 5 || wd === 6 ? [720, 1350] : [720, 1290]); } },
+    estPalo: { n: 'Palogrande', h: function (wd) { return wd >= 1 && wd <= 4 ? [960, 1290] : (wd === 5 ? [960, 1350] : (wd === 6 ? [720, 1350] : [720, 1290])); } },
     estFlo: { n: 'La Florida', h: function (wd) { return wd === 1 || wd === 2 ? [960, 1290] : (wd === 5 || wd === 6 ? [720, 1350] : [720, 1290]); } }
   };
   var f = function (x) { var hh = Math.floor(x / 60), mm = String(x % 60).padStart(2, '0'); return (hh > 12 ? hh - 12 : hh) + ':' + mm + (hh >= 12 ? ' p. m.' : ' a. m.'); };
