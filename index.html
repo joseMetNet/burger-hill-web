@@ -868,13 +868,13 @@ footer{background:var(--negro);color:#d6cfc3}
         </div>
         <button type="submit" class="btn btn-negro bz-enviar" id="bzEnviar" aria-disabled="true">Califica para enviar</button>
         <p class="bz-error" id="bzError" role="alert" hidden></p>
-        <p class="bz-legal">Tu opinión llega directo al equipo de Burger Hill.</p>
+        <p class="bz-legal">Tu opinión le llega directo al parche de Burger Hill.</p>
       </form>
       <div class="bz-gracias" id="bzGracias" tabindex="-1" hidden>
         <div class="ok" aria-hidden="true">✓</div>
-        <h3>¡Gracias por tu opinión!</h3>
-        <p id="bzGraciasTxt">Tu reseña fue enviada al equipo de Burger Hill. La leemos con cuidado y, de ser necesario, te contactaremos.</p>
-        <button type="button" id="bzOtra">Enviar otra opinión</button>
+        <h3>¡Gracias, pana!</h3>
+        <p id="bzGraciasTxt">Tu opinión ya le llegó al parche de Burger Hill. La leemos toda y, si hace falta, te escribimos.</p>
+        <button type="button" id="bzOtra">Dejar otra opinión</button>
       </div>
     </div>
   </div>
@@ -1129,8 +1129,8 @@ footer{background:var(--negro);color:#d6cfc3}
   function bzGracias() {
     var con = $('bzContacto').value.trim();
     $('bzGraciasTxt').textContent = con
-      ? 'Tu reseña fue enviada al equipo de Burger Hill. La leemos con cuidado y, de ser necesario, te contactaremos al ' + con + '.'
-      : 'Tu reseña fue enviada al equipo de Burger Hill. La leemos con cuidado y, de ser necesario, te contactaremos.';
+      ? 'Tu opinión ya le llegó al parche de Burger Hill. La leemos toda y, si hace falta, te escribimos al ' + con + '.'
+      : 'Tu opinión ya le llegó al parche de Burger Hill. La leemos toda y, si hace falta, te escribimos.';
     $('bzForm').hidden = true; $('bzGracias').hidden = false; $('bzGracias').focus({ preventScroll: true });
     $('bzGracias').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -1141,12 +1141,12 @@ footer{background:var(--negro);color:#d6cfc3}
     $('bzError').hidden = true;
     var datos = { codigo: bz.codigo, sede: bz.sede, estrellas: bz.est, nps: bz.nps, comentario: $('bzComentario').value.trim(), nombre: $('bzNombre').value.trim(), contacto: $('bzContacto').value.trim() };
     if (location.hostname === 'burger-hill-web.vercel.app' || location.protocol === 'file:' || !window.fetch) { bzGracias(); return; }
-    btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Enviando…';
+    btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Enviando al parche…';
     fetch('api/opinion.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'error'); }); })
       .then(bzGracias)
       .catch(function (err) {
-        $('bzError').textContent = 'No pudimos enviar tu opinión' + (err && err.message && err.message !== 'error' && err.message !== 'Failed to fetch' ? ': ' + err.message : '') + '. Intenta de nuevo en un momento.';
+        $('bzError').textContent = 'Uy, pana, no se pudo enviar' + (err && err.message && err.message !== 'error' && err.message !== 'Failed to fetch' ? ' (' + err.message + ')' : '') + '. Dale otra vez en un momentico, lo que escribiste sigue ahí.';
         $('bzError').hidden = false;
       })
       .then(function () { btn.removeAttribute('aria-busy'); bzPintar(); });
