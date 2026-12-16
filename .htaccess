@@ -11,6 +11,8 @@ Options -Indexes
   # www -> sin www
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+  # Enlace corto del QR del Buzón del parche: burger-hill.com/opina
+  RewriteRule ^opina/?$ /?utm_source=qr&utm_medium=impreso&utm_campaign=buzon#buzon [R=302,NE,L]
   # Nunca servir la carpeta privada ni archivos de configuración
   RewriteRule ^privado(/|$) - [F,L]
   RewriteRule ^(vercel\.json|\.vercelignore|.*\.md|.*\.json)$ - [F,L]

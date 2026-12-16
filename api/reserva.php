@@ -3,6 +3,7 @@
    La llama index.html justo cuando el cliente toca «Reservar por WhatsApp». */
 declare(strict_types=1);
 require __DIR__ . '/../privado/lib/bootstrap.php';
+require __DIR__ . '/../privado/lib/correo.php';
 
 $d = api_entrada();
 if (!empty($d['web'])) api_responder(200, ['ok' => true]);   // trampa para robots
@@ -36,11 +37,16 @@ try {
     $st = db()->prepare('SELECT id FROM reservas WHERE codigo = ?');
     $st->execute([$codigo]);
     if ($st->fetchColumn()) api_responder(200, ['ok' => true, 'codigo' => $codigo, 'repetido' => true]);
+    $reg = ['codigo' => $codigo, 'sede' => $sede, 'fecha' => $fecha, 'hora' => sprintf('%02d:%02d:00', intdiv($min, 60), $min % 60),
+            'personas' => $pax, 'ocasion' => $ocasion, 'nombre' => texto_limpio($d, 'nombre', 120)];
     db()->prepare('INSERT INTO reservas (codigo, creado, sede, fecha, hora, personas, ocasion, nombre, ip_hash) VALUES (?,?,?,?,?,?,?,?,?)')
-        ->execute([$codigo, ahora(), $sede, $fecha, sprintf('%02d:%02d:00', intdiv($min, 60), $min % 60), $pax, $ocasion, texto_limpio($d, 'nombre', 120), ip_hash()]);
+        ->execute([$codigo, ahora(), $sede, $fecha, $reg['hora'], $pax, $ocasion, $reg['nombre'], ip_hash()]);
+    $reg['id'] = (int)db()->lastInsertId();
     limite_registrar('reserva');
 } catch (Throwable $ex) {
     registrar_error('Guardar reserva: ' . $ex->getMessage());
     api_responder(503, ['ok' => false, 'error' => 'No se pudo guardar la reserva']);
 }
-api_responder(200, ['ok' => true, 'codigo' => $codigo]);
+// Responder primero y avisar por correo después
+api_responder_y_seguir(['ok' => true, 'codigo' => $codigo]);
+aviso_reserva($reg);

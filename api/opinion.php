@@ -3,6 +3,7 @@
    La llama index.html cuando el cliente toca «Enviar mi opinión». */
 declare(strict_types=1);
 require __DIR__ . '/../privado/lib/bootstrap.php';
+require __DIR__ . '/../privado/lib/correo.php';
 
 $d = api_entrada();
 if (!empty($d['web'])) api_responder(200, ['ok' => true]);   // trampa para robots
@@ -37,4 +38,6 @@ try {
     registrar_error('Guardar opinión: ' . $ex->getMessage());
     api_responder(503, ['ok' => false, 'error' => 'No se pudo guardar la opinión']);
 }
-api_responder(200, ['ok' => true, 'codigo' => $codigo]);
+// Responder primero y avisar por correo después
+api_responder_y_seguir(['ok' => true, 'codigo' => $codigo]);
+aviso_opinion(['sede' => $sede, 'estrellas' => $est, 'nps' => $nps, 'comentario' => $campos[3], 'nombre' => $campos[4], 'contacto' => $campos[5]]);
