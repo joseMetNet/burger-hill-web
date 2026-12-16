@@ -21,7 +21,7 @@ return [
 
     // Google Analytics 4 (opcional: deje 'property_id' vacío y el panel mostrará cómo conectarlo)
     'ga4' => [
-        'property_id'  => '',   // número de la propiedad, ej. '512345678' (no el G-...)
+        'property_id'  => '570196855',   // ID de la propiedad de Burger Hill en GA4 (no el G-...)
         'credenciales' => '/home/USUARIO/bh-ga4.json',   // llave JSON de la cuenta de servicio
     ],
 
