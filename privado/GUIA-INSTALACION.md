@@ -10,7 +10,7 @@ El zip trae:
 
 ## Qué hace el panel
 
-- Cada vez que alguien toca **Reservar por WhatsApp** o **Enviar mi opinión** en la página, además de abrir WhatsApp como siempre, la reserva o la opinión queda guardada en la base de datos. La reserva lleva un **código web** (ej. `#R7K2Q9`) que también aparece en el mensaje de WhatsApp, para ubicarla fácil.
+- Cada vez que alguien toca **Reservar por WhatsApp** en la página, además de abrir WhatsApp como siempre, la reserva queda guardada en la base de datos. **Enviar mi opinión** ya no abre WhatsApp: la opinión se guarda en la base y el cliente ve un mensaje de confirmación en la página. En ambos casos llega un correo de aviso (sección `correo` de `bh-config.php`). La reserva lleva un **código web** (ej. `#R7K2Q9`) que también aparece en el mensaje de WhatsApp, para ubicarla fácil.
 - **https://burger-hill.com/admin/** pide usuario y contraseña. Hay dos roles:
   - **Super administrador**: ve Reseñas (histórico y dashboard), Reservas (histórico y dashboard), Google Analytics y Usuarios.
   - **Operario de tienda**: solo ve las reservas (hoy, próximas y pasadas) y les cambia el estado. Se le puede limitar a una sede.

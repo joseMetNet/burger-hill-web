@@ -359,8 +359,16 @@ footer{background:var(--negro);color:#d6cfc3}
 .bz-card :focus-visible{outline:3px solid var(--negro);outline-offset:2px}
 .bz-dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bz-dos label{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:14px}
-.bz-enviar{width:100%;min-height:58px;font-size:17px}
+.bz-enviar{width:100%;min-height:58px;font-size:17px;border:0;font-family:inherit;cursor:pointer}
 .bz-enviar[aria-disabled="true"]{background:#E2D9C8;color:#6b6458;pointer-events:none}
+.bz-enviar[aria-busy="true"]{opacity:.7;pointer-events:none}
+.bz-error{margin:0;text-align:center;font-size:14px;font-weight:700;color:#b3261e}
+.bz-gracias{background:#fff;border:2px solid var(--negro);border-radius:28px;box-shadow:8px 8px 0 var(--negro);padding:40px 28px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.bz-gracias .ok{width:64px;height:64px;border-radius:50%;background:var(--negro);color:var(--mostaza);display:grid;place-items:center;font-size:32px;font-weight:900}
+.bz-gracias h3{margin:0;font-family:Cooper,Georgia,serif;font-weight:900;font-size:clamp(26px,3.6vw,36px);line-height:1.05}
+.bz-gracias p{margin:0;font-size:16px;line-height:1.5;max-width:440px}
+.bz-card[hidden],.bz-gracias[hidden],.bz-error[hidden]{display:none}
+.bz-gracias button{margin-top:6px;background:none;border:0;font:700 15px Inter,system-ui,sans-serif;text-decoration:underline;color:var(--negro);cursor:pointer}
 .bz-legal{margin:0;text-align:center;font-size:13px;color:#6b6458}
 @media (max-width:560px){
   .bz-card{padding:22px 18px;border-radius:24px;box-shadow:6px 6px 0 var(--negro)}
@@ -858,9 +866,16 @@ footer{background:var(--negro);color:#d6cfc3}
           <label><span>Tu nombre <span class="opc" style="font-weight:500;color:#6b6458">(opcional)</span></span><input id="bzNombre" type="text" autocomplete="name" placeholder="¿Cómo te llamas?"></label>
           <label><span>Contacto <span class="opc" style="font-weight:500;color:#6b6458">(opcional)</span></span><input id="bzContacto" type="text" autocomplete="tel" inputmode="email" placeholder="Celular o correo"></label>
         </div>
-        <a class="btn btn-negro bz-enviar" id="bzEnviar" href="#" target="_blank" rel="noopener" aria-disabled="true">Califica para enviar</a>
-        <p class="bz-legal">Tu opinión llega por WhatsApp a la sede que elegiste.</p>
+        <button type="submit" class="btn btn-negro bz-enviar" id="bzEnviar" aria-disabled="true">Califica para enviar</button>
+        <p class="bz-error" id="bzError" role="alert" hidden></p>
+        <p class="bz-legal">Tu opinión llega directo al equipo de Burger Hill.</p>
       </form>
+      <div class="bz-gracias" id="bzGracias" tabindex="-1" hidden>
+        <div class="ok" aria-hidden="true">✓</div>
+        <h3>¡Gracias por tu opinión!</h3>
+        <p id="bzGraciasTxt">Tu reseña fue enviada al equipo de Burger Hill. La leemos con cuidado y, de ser necesario, te contactaremos.</p>
+        <button type="button" id="bzOtra">Enviar otra opinión</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1099,30 +1114,47 @@ footer{background:var(--negro);color:#d6cfc3}
   // Buzón del parche
   var bz = { sede: 'palo', est: 0, nps: null, codigo: nuevoCodigo('O') };
   var ETQ = ['Toca las estrellas', 'Nos fue mal 😕', 'Regular', 'Bien', '¡Muy bien!', '¡Brutal! 🔥'];
-  var BZ_WA = { palo: ['Palogrande', '573053993947'], flo: ['La Florida', '573123588258'] };
   function bzPintar() {
     document.querySelectorAll('#bzSedes button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.s === bz.sede ? 'true' : 'false'); });
     document.querySelectorAll('#bzEstrellas button').forEach(function (b) { var v = +b.dataset.v; b.classList.toggle('on', v <= bz.est); b.setAttribute('aria-pressed', v === bz.est ? 'true' : 'false'); });
     $('bzEtq').textContent = ETQ[bz.est];
     document.querySelectorAll('#bzNps button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.v === bz.nps ? 'true' : 'false'); });
-    var ok = bz.est > 0 && bz.nps !== null, btn = $('bzEnviar'), sede = BZ_WA[bz.sede];
-    var com = $('bzComentario').value.trim(), nom = $('bzNombre').value.trim(), con = $('bzContacto').value.trim();
-    var msg = ['¡Hola Burger Hill ' + sede[0] + '! Les dejo mi opinión pa’ seguir mejorando el parche:', '',
-      '⭐ Calificación: ' + bz.est + ' de 5 (' + ETQ[bz.est].replace(/ [^\wáéíóú!¡]+$/i, '') + ')',
-      '📣 ¿Los recomendaría?: ' + (bz.nps === null ? '—' : bz.nps + ' de 10'),
-      '💬 Comentario: ' + (com || '—'), '👤 Nombre: ' + (nom || 'Anónimo'), '📱 Contacto: ' + (con || '—'), '', 'Enviado desde la página web.'].join('\n');
+    var ok = bz.est > 0 && bz.nps !== null, btn = $('bzEnviar');
     btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
-    btn.href = ok ? 'https://wa.me/' + sede[1] + '?text=' + encodeURIComponent(msg) : '#';
     btn.textContent = ok ? 'Enviar mi opinión' : (bz.est ? 'Elige del 0 al 10 para enviar' : 'Califica para enviar');
   }
   document.querySelectorAll('#bzSedes button').forEach(function (b) { b.addEventListener('click', function () { bz.sede = b.dataset.s; bzPintar(); }); });
   document.querySelectorAll('#bzEstrellas button').forEach(function (b) { b.addEventListener('click', function () { bz.est = +b.dataset.v; bzPintar(); }); });
   document.querySelectorAll('#bzNps button').forEach(function (b) { b.addEventListener('click', function () { bz.nps = +b.dataset.v; bzPintar(); }); });
-  ['bzComentario', 'bzNombre', 'bzContacto'].forEach(function (id) { $(id).addEventListener('input', bzPintar); });
-  $('bzForm').addEventListener('submit', function (e) { e.preventDefault(); });
-  $('bzEnviar').addEventListener('click', function (e) {
-    if (this.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
-    guardarEnPanel('api/opinion.php', { codigo: bz.codigo, sede: bz.sede, estrellas: bz.est, nps: bz.nps, comentario: $('bzComentario').value.trim(), nombre: $('bzNombre').value.trim(), contacto: $('bzContacto').value.trim() });
+  function bzGracias() {
+    var con = $('bzContacto').value.trim();
+    $('bzGraciasTxt').textContent = con
+      ? 'Tu reseña fue enviada al equipo de Burger Hill. La leemos con cuidado y, de ser necesario, te contactaremos al ' + con + '.'
+      : 'Tu reseña fue enviada al equipo de Burger Hill. La leemos con cuidado y, de ser necesario, te contactaremos.';
+    $('bzForm').hidden = true; $('bzGracias').hidden = false; $('bzGracias').focus({ preventScroll: true });
+    $('bzGracias').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  $('bzForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = $('bzEnviar');
+    if (btn.getAttribute('aria-disabled') === 'true' || btn.getAttribute('aria-busy') === 'true') return;
+    $('bzError').hidden = true;
+    var datos = { codigo: bz.codigo, sede: bz.sede, estrellas: bz.est, nps: bz.nps, comentario: $('bzComentario').value.trim(), nombre: $('bzNombre').value.trim(), contacto: $('bzContacto').value.trim() };
+    if (location.hostname === 'burger-hill-web.vercel.app' || location.protocol === 'file:' || !window.fetch) { bzGracias(); return; }
+    btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Enviando…';
+    fetch('api/opinion.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'error'); }); })
+      .then(bzGracias)
+      .catch(function (err) {
+        $('bzError').textContent = 'No pudimos enviar tu opinión' + (err && err.message && err.message !== 'error' && err.message !== 'Failed to fetch' ? ': ' + err.message : '') + '. Intenta de nuevo en un momento.';
+        $('bzError').hidden = false;
+      })
+      .then(function () { btn.removeAttribute('aria-busy'); bzPintar(); });
+  });
+  $('bzOtra').addEventListener('click', function () {
+    bz = { sede: bz.sede, est: 0, nps: null, codigo: nuevoCodigo('O') };
+    ['bzComentario', 'bzNombre', 'bzContacto'].forEach(function (id) { $(id).value = ''; });
+    $('bzGracias').hidden = true; $('bzForm').hidden = false; bzPintar();
   });
   bzPintar();
 
