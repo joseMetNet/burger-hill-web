@@ -64,7 +64,7 @@ No hay que importar nada: el panel crea las tablas solo la primera vez.
 
 ## 8. Google Analytics (opcional, gratis)
 
-**a) Que la página mida.** En Google Analytics cree una propiedad para la página y un flujo web. Copie el **ID de medición** (empieza por `G-`) y póngalo en `public_html/js/analytics.js`, en la línea `var GA_ID = '';` (ej. `var GA_ID = 'G-ABC123XYZ';`). La página ya envía estos eventos: pedir_domicilio, reserva_enviada, opinion_enviada, contact, click_instagram, patrocinador y video_play.
+**a) Que la página mida.** En Google Analytics cree una propiedad para la página y un flujo web. Ya está hecho: `public_html/js/analytics.js` carga la etiqueta de Google `GTM-NZQ8WBKR` (línea `var TAG_ID`). Si algún día cambia, se reemplaza ahí (sirve un GTM-… o un G-…). La página ya envía estos eventos: pedir_domicilio, reserva_enviada, opinion_enviada, contact, click_instagram, patrocinador y video_play.
 
 **b) Que el panel muestre las cifras.**
 
