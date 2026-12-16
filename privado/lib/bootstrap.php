@@ -178,6 +178,17 @@ function api_responder(int $codigo, array $datos): never {
     exit;
 }
 
+/* Responde al navegador y deja seguir el script (para enviar el correo sin demorar al cliente) */
+function api_responder_y_seguir(array $datos): void {
+    ignore_user_abort(true);
+    $j = json_encode($datos, JSON_UNESCAPED_UNICODE);
+    http_response_code(200);
+    header('Content-Length: ' . strlen($j));
+    header('Connection: close');
+    echo $j;
+    if (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); else { @ob_end_flush(); flush(); }
+}
+
 /* Valida método, origen y tamaño; devuelve el JSON recibido */
 function api_entrada(): array {
     header('Content-Type: application/json; charset=utf-8');
