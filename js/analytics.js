@@ -1,18 +1,18 @@
-/* Google Analytics 4 de Burger Hill.
-   Ponga el ID de medición de su propiedad (empieza por G-) en GA_ID. Si se deja vacío, no se carga nada.
+/* Google Analytics 4 de Burger Hill, mediante la etiqueta de Google GTM-NZQ8WBKR.
+   Si se deja TAG_ID vacío, no se carga nada.
    Los nombres de los eventos coinciden con los que muestra el panel administrativo (/admin/analytics.php). */
 (function () {
   'use strict';
-  var GA_ID = '';
-  if (!/^G-[A-Z0-9]+$/.test(GA_ID)) return;
+  var TAG_ID = 'GTM-NZQ8WBKR';
+  if (!/^(GTM|G)-[A-Z0-9]+$/.test(TAG_ID)) return;
 
   var s = document.createElement('script'); s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+  s.src = 'https://www.googletagmanager.com/' + (TAG_ID.indexOf('GTM-') === 0 ? 'gtm.js' : 'gtag/js') + '?id=' + encodeURIComponent(TAG_ID);
   document.head.appendChild(s);
   window.dataLayer = window.dataLayer || [];
   var gtag = window.gtag = function () { window.dataLayer.push(arguments); };
   gtag('js', new Date());
-  gtag('config', GA_ID);
+  if (TAG_ID.indexOf('G-') === 0) gtag('config', TAG_ID);
 
   var sede = function () { var b = document.querySelector('#rsSedes [aria-pressed="true"]'); return b ? b.textContent.trim() : ''; };
   document.addEventListener('click', function (e) {

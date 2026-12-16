@@ -33,7 +33,7 @@ cabecera('Google Analytics', 'analytics.php');
   <section class="caja vacio">
     <h2>Falta conectar Google Analytics con el panel</h2>
     <p>Para ver aquí las visitas de la página hay que hacer dos cosas (están en la guía de instalación, paso 8):</p>
-    <ol class="pasos"><li>Poner el ID de medición de Google Analytics (G-…) en <code>js/analytics.js</code> para que la página empiece a medir.</li>
+    <ol class="pasos"><li>La página ya mide con la etiqueta de Google GTM-NZQ8WBKR (en <code>js/analytics.js</code>).</li>
     <li>Crear la cuenta de servicio de Google y completar la sección «ga4» de <code>bh-config.php</code> para que el panel pueda leer esas cifras.</li></ol>
   </section>
 <?php elseif ($gaError): ?>
