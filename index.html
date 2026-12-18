@@ -59,6 +59,9 @@ section{position:relative}
 @media (max-width:1100px){.marca span{display:none}}
 .menu a:hover,.menu a.on{opacity:1;color:var(--mostaza)}
 .top .btn{min-height:46px;padding:0 20px;font-size:15px}
+.top .der{display:flex;align-items:center;gap:10px}
+.idioma{min-width:46px;height:46px;border-radius:999px;border:1.5px solid rgba(243,238,230,.35);background:none;color:var(--crema);font:700 14px Inter,system-ui,sans-serif;letter-spacing:.06em;cursor:pointer}
+.idioma:hover,.idioma:focus-visible{border-color:var(--mostaza);color:var(--mostaza)}
 
 
 .sedes-estado{display:flex;justify-content:center;gap:10px;padding:0 12px 8px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
@@ -562,7 +565,10 @@ footer{background:var(--negro);color:#d6cfc3}
       <a href="#vibes">Burger Vibes</a>
       <a href="#reservar">Reservar</a>
     </nav>
-    <a class="btn btn-mostaza" href="https://burgerhill.bibisoft.co/tienda/productos" target="_blank" rel="noopener">Pedir ahora</a>
+    <div class="der">
+      <button type="button" class="idioma" id="btnIdioma" aria-label="Switch to English" lang="en">EN</button>
+      <a class="btn btn-mostaza" href="https://burgerhill.bibisoft.co/tienda/productos" target="_blank" rel="noopener">Pedir ahora</a>
+    </div>
   </div>
   <div class="sedes-estado" aria-live="polite">
     <span class="estado" id="estPalo"><i></i><span>Palogrande</span></span>
@@ -957,6 +963,7 @@ footer{background:var(--negro);color:#d6cfc3}
 
 <button class="pc" id="pc" type="button" aria-label="Ver en pantalla completa" title="Pantalla completa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 
+<script src="js/idioma.js?v=20261218"></script>
 <script>
 (function(){
   var vs = [].slice.call(document.querySelectorAll('video.vlazy[data-src]'));
@@ -998,14 +1005,15 @@ footer{background:var(--negro);color:#d6cfc3}
     estPalo: { n: 'Palogrande', h: function (wd) { return wd >= 1 && wd <= 4 ? [960, 1290] : (wd === 5 ? [960, 1350] : (wd === 6 ? [720, 1350] : [720, 1290])); } },
     estFlo: { n: 'La Florida', h: function (wd) { return wd === 1 || wd === 2 ? [960, 1290] : (wd === 5 || wd === 6 ? [720, 1350] : [720, 1290]); } }
   };
-  var f = function (x) { var hh = Math.floor(x / 60), mm = String(x % 60).padStart(2, '0'); return (hh > 12 ? hh - 12 : hh) + ':' + mm + (hh >= 12 ? ' p. m.' : ' a. m.'); };
+  var L = function (es, en) { return window.BH_LANG === 'en' ? en : es; };
+  var f = function (x) { var hh = Math.floor(x / 60), mm = String(x % 60).padStart(2, '0'); return (hh > 12 ? hh - 12 : hh) + ':' + mm + (hh >= 12 ? L(' p. m.', ' p.m.') : L(' a. m.', ' a.m.')); };
   function estados() {
     var d = new Date(), wd = d.getDay(), m = d.getHours() * 60 + d.getMinutes();
     Object.keys(HOR).forEach(function (id) {
       var s = HOR[id], h = s.h(wd), abierto = m >= h[0] && m < h[1], txt;
-      if (abierto) txt = s.n + ' abierto hasta las ' + f(h[1]);
-      else if (m < h[0]) txt = s.n + ' abre hoy a las ' + f(h[0]);
-      else txt = s.n + ' abre mañana a las ' + f(s.h((wd + 1) % 7)[0]);
+      if (abierto) txt = s.n + L(' abierto hasta las ', ' open until ') + f(h[1]);
+      else if (m < h[0]) txt = s.n + L(' abre hoy a las ', ' opens today at ') + f(h[0]);
+      else txt = s.n + L(' abre mañana a las ', ' opens tomorrow at ') + f(s.h((wd + 1) % 7)[0]);
       var el = document.getElementById(id);
       el.querySelector('span').textContent = txt;
       el.querySelector('i').style.background = abierto ? '#8BC53F' : '#EC1C24';
@@ -1048,10 +1056,15 @@ footer{background:var(--negro);color:#d6cfc3}
     flo: { n: 'La Florida', wa: '573123588258', h: function (wd) { return wd === 1 || wd === 2 ? [960, 1290] : [720, 1290]; } }
   };
   var OCAS = ['Cumpleaños', 'Partido', 'Aniversario', 'Solo panas'];
+  var OCAS_EN = { 'Cumpleaños': 'Birthday', 'Partido': 'Game day', 'Aniversario': 'Anniversary', 'Solo panas': 'Just the crew' };
+  var DIAS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], DIAS_L_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MESES_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MESES_L_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var bloqueado = function (wd) { return wd === 5 || wd === 6; };
   var base = new Date(); base.setHours(0, 0, 0, 0);
   var dia = function (i) { var x = new Date(base); x.setDate(base.getDate() + i); return x; };
   var t12 = function (x) { var hh = Math.floor(x / 60), mm = String(x % 60).padStart(2, '0'); return (hh > 12 ? hh - 12 : (hh === 0 ? 12 : hh)) + ':' + mm + (hh >= 12 ? ' p. m.' : ' a. m.'); };
+  var t12v = function (x) { return window.BH_LANG === 'en' ? t12(x).replace(' p. m.', ' p.m.').replace(' a. m.', ' a.m.') : t12(x); };
   var horasDe = function (sede, i) {
     var x = dia(i), hz = SEDES[sede].h(x.getDay()), out = [];
     var ahora = new Date(), min = i === 0 ? ahora.getHours() * 60 + ahora.getMinutes() + 60 : 0;
@@ -1071,35 +1084,36 @@ footer{background:var(--negro);color:#d6cfc3}
     cont = $('rsDias'); var sl = cont.scrollLeft; cont.innerHTML = '';
     for (var i = 0; i < 14; i++) (function (i) {
       var x = dia(i), wd = x.getDay(), off = bloqueado(wd);
-      var top = i === 0 ? 'Hoy' : (i === 1 ? 'Mañana' : DIAS[wd]);
-      var b = chip('<span class="t">' + top + '</span><span class="n">' + x.getDate() + '</span><span class="m">' + (off ? 'Sin reservas' : MESES[x.getMonth()]) + '</span>', i === rs.dia, function () { rs.dia = i; rs.hora = null; pintar(); }, ' dia');
-      b.insertAdjacentHTML('beforeend', '<span class="vh"> (' + DIAS_L[wd] + ' ' + x.getDate() + ' de ' + MESES_L[x.getMonth()] + (off ? ', no se reciben reservas' : '') + ')</span>');
-      if (off) { b.disabled = true; b.title = 'Viernes y sábados no recibimos reservas'; }
+      var top = i === 0 ? L('Hoy', 'Today') : (i === 1 ? L('Mañana', 'Tomorrow') : L(DIAS[wd], DIAS_EN[wd]));
+      var b = chip('<span class="t">' + top + '</span><span class="n">' + x.getDate() + '</span><span class="m">' + (off ? L('Sin reservas', 'No bookings') : L(MESES[x.getMonth()], MESES_EN[x.getMonth()])) + '</span>', i === rs.dia, function () { rs.dia = i; rs.hora = null; pintar(); }, ' dia');
+      b.insertAdjacentHTML('beforeend', '<span class="vh"> (' + L(DIAS_L[wd] + ' ' + x.getDate() + ' de ' + MESES_L[x.getMonth()], DIAS_L_EN[wd] + ', ' + MESES_L_EN[x.getMonth()] + ' ' + x.getDate()) + (off ? L(', no se reciben reservas', ', no bookings') : '') + ')</span>');
+      if (off) { b.disabled = true; b.title = L('Viernes y sábados no recibimos reservas', 'No reservations on Fridays and Saturdays'); }
       cont.appendChild(b);
     })(i);
     cont.scrollLeft = sl;
     var hs = rs.dia >= 0 ? horasDe(rs.sede, rs.dia) : [];
     if (hs.indexOf(rs.hora) < 0) rs.hora = null;
     cont = $('rsHoras'); cont.innerHTML = '';
-    hs.forEach(function (t) { cont.appendChild(chip(t12(t), t === rs.hora, function () { rs.hora = t; pintar(); })); });
+    hs.forEach(function (t) { cont.appendChild(chip(t12v(t), t === rs.hora, function () { rs.hora = t; pintar(); })); });
     $('rsSinHoras').hidden = hs.length > 0;
     cont = $('rsOcas'); cont.innerHTML = '';
-    OCAS.forEach(function (o) { var b = chip(o, rs.ocasion === o, function () { rs.ocasion = rs.ocasion === o ? '' : o; pintar(); }); b.style.minHeight = '44px'; b.style.fontSize = '14px'; cont.appendChild(b); });
+    OCAS.forEach(function (o) { var b = chip(L(o, OCAS_EN[o]), rs.ocasion === o, function () { rs.ocasion = rs.ocasion === o ? '' : o; pintar(); }); b.style.minHeight = '44px'; b.style.fontSize = '14px'; cont.appendChild(b); });
     $('rsPax').textContent = rs.pax;
     var x = dia(Math.max(0, rs.dia)), diaTxt = DIAS_L[x.getDay()].charAt(0).toUpperCase() + DIAS_L[x.getDay()].slice(1) + ' ' + x.getDate() + ' de ' + MESES_L[x.getMonth()];
     var paxTxt = rs.pax + (rs.pax === 1 ? ' persona' : ' personas'), sede = SEDES[rs.sede];
-    $('rsDia').textContent = diaTxt; $('rsHoraTxt').textContent = rs.hora != null ? t12(rs.hora) : 'Elige una hora';
-    $('rsPaxTxt').textContent = paxTxt; $('rsSedeTxt').textContent = sede.n;
+    var diaVer = L(diaTxt, DIAS_L_EN[x.getDay()] + ', ' + MESES_L_EN[x.getMonth()] + ' ' + x.getDate());
+    $('rsDia').textContent = diaVer; $('rsHoraTxt').textContent = rs.hora != null ? t12v(rs.hora) : L('Elige una hora', 'Pick a time');
+    $('rsPaxTxt').textContent = L(paxTxt, rs.pax + (rs.pax === 1 ? ' person' : ' people')); $('rsSedeTxt').textContent = sede.n;
     var nombre = $('rsNombre').value.trim();
     var firma = [rs.sede, rs.dia, rs.hora, rs.pax, rs.ocasion, nombre].join('|');
     if (firma !== rs.firma) { rs.firma = firma; rs.codigo = nuevoCodigo('R'); }
     var msg = ['¡Hola Burger Hill ' + sede.n + '! Quiero reservar una mesa:', '', '• Sede: ' + sede.n, '• Día: ' + diaTxt,
       '• Hora: ' + (rs.hora != null ? t12(rs.hora) : '—'), '• Personas: ' + paxTxt, '• Ocasión: ' + (rs.ocasion || 'Sin ocasión especial'),
-      '• A nombre de: ' + (nombre || '(sin nombre)'), '• Código web: #' + rs.codigo, '', 'Reserva hecha desde la página web. ¿Me confirman, por favor?'].join('\n');
+      '• A nombre de: ' + (nombre || '(sin nombre)'), '• Código web: #' + rs.codigo].concat(window.BH_LANG === 'en' ? ['• Idioma del cliente: inglés'] : []).concat(['', 'Reserva hecha desde la página web. ¿Me confirman, por favor?']).join('\n');
     var btn = $('rsEnviar'), listo = rs.hora != null;
     btn.setAttribute('aria-disabled', listo ? 'false' : 'true');
     btn.href = listo ? 'https://wa.me/' + sede.wa + '?text=' + encodeURIComponent(msg) : '#';
-    btn.innerHTML = listo ? 'Reservar por WhatsApp <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' : 'Elige una hora';
+    btn.innerHTML = listo ? L('Reservar por WhatsApp', 'Book via WhatsApp') + ' <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' : L('Elige una hora', 'Pick a time');
   }
   $('rsMenos').addEventListener('click', function () { rs.pax = Math.max(1, rs.pax - 1); pintar(); });
   $('rsMas').addEventListener('click', function () { rs.pax = Math.min(20, rs.pax + 1); pintar(); });
@@ -1114,23 +1128,28 @@ footer{background:var(--negro);color:#d6cfc3}
   // Buzón del parche
   var bz = { sede: 'palo', est: 0, nps: null, codigo: nuevoCodigo('O') };
   var ETQ = ['Toca las estrellas', 'Nos fue mal 😕', 'Regular', 'Bien', '¡Muy bien!', '¡Brutal! 🔥'];
+  var ETQ_EN = ['Tap the stars', 'Not great 😕', 'So-so', 'Good', 'Really good!', 'Awesome! 🔥'];
   function bzPintar() {
     document.querySelectorAll('#bzSedes button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.s === bz.sede ? 'true' : 'false'); });
     document.querySelectorAll('#bzEstrellas button').forEach(function (b) { var v = +b.dataset.v; b.classList.toggle('on', v <= bz.est); b.setAttribute('aria-pressed', v === bz.est ? 'true' : 'false'); });
-    $('bzEtq').textContent = ETQ[bz.est];
+    $('bzEtq').textContent = L(ETQ[bz.est], ETQ_EN[bz.est]);
     document.querySelectorAll('#bzNps button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.v === bz.nps ? 'true' : 'false'); });
     var ok = bz.est > 0 && bz.nps !== null, btn = $('bzEnviar');
     btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
-    btn.textContent = ok ? 'Enviar mi opinión' : (bz.est ? 'Elige del 0 al 10 para enviar' : 'Califica para enviar');
+    btn.textContent = ok ? L('Enviar mi opinión', 'Send my feedback') : (bz.est ? L('Elige del 0 al 10 para enviar', 'Pick 0 to 10 to send') : L('Califica para enviar', 'Rate us to send'));
   }
   document.querySelectorAll('#bzSedes button').forEach(function (b) { b.addEventListener('click', function () { bz.sede = b.dataset.s; bzPintar(); }); });
   document.querySelectorAll('#bzEstrellas button').forEach(function (b) { b.addEventListener('click', function () { bz.est = +b.dataset.v; bzPintar(); }); });
   document.querySelectorAll('#bzNps button').forEach(function (b) { b.addEventListener('click', function () { bz.nps = +b.dataset.v; bzPintar(); }); });
+  function bzTextoGracias() {
+    var con = bz.contactoEnviado;
+    $('bzGraciasTxt').textContent = L('Tu opinión ya le llegó al parche de Burger Hill. La leemos toda y, si hace falta, te escribimos', 'Your feedback reached the Burger Hill crew. We read every word and, if needed, we’ll reach out')
+      + (con ? L(' al ', ' at ') + con : '') + '.';
+  }
   function bzGracias() {
     var con = $('bzContacto').value.trim();
-    $('bzGraciasTxt').textContent = con
-      ? 'Tu opinión ya le llegó al parche de Burger Hill. La leemos toda y, si hace falta, te escribimos al ' + con + '.'
-      : 'Tu opinión ya le llegó al parche de Burger Hill. La leemos toda y, si hace falta, te escribimos.';
+    bz.contactoEnviado = con;
+    bzTextoGracias();
     $('bzForm').hidden = true; $('bzGracias').hidden = false; $('bzGracias').focus({ preventScroll: true });
     $('bzGracias').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -1141,12 +1160,12 @@ footer{background:var(--negro);color:#d6cfc3}
     $('bzError').hidden = true;
     var datos = { codigo: bz.codigo, sede: bz.sede, estrellas: bz.est, nps: bz.nps, comentario: $('bzComentario').value.trim(), nombre: $('bzNombre').value.trim(), contacto: $('bzContacto').value.trim() };
     if (location.hostname === 'burger-hill-web.vercel.app' || location.protocol === 'file:' || !window.fetch) { bzGracias(); return; }
-    btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Enviando al parche…';
+    btn.setAttribute('aria-busy', 'true'); btn.textContent = L('Enviando al parche…', 'Sending to the crew…');
     fetch('api/opinion.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'error'); }); })
       .then(bzGracias)
       .catch(function (err) {
-        $('bzError').textContent = 'Uy, pana, no se pudo enviar' + (err && err.message && err.message !== 'error' && err.message !== 'Failed to fetch' ? ' (' + err.message + ')' : '') + '. Dale otra vez en un momentico, lo que escribiste sigue ahí.';
+        $('bzError').textContent = L('Uy, pana, no se pudo enviar', 'Oops, buddy, it didn’t go through') + (err && err.message && err.message !== 'error' && err.message !== 'Failed to fetch' ? ' (' + err.message + ')' : '') + L('. Dale otra vez en un momentico, lo que escribiste sigue ahí.', '. Give it another try in a moment, what you wrote is still there.');
         $('bzError').hidden = false;
       })
       .then(function () { btn.removeAttribute('aria-busy'); bzPintar(); });
@@ -1157,6 +1176,12 @@ footer{background:var(--negro);color:#d6cfc3}
     $('bzGracias').hidden = true; $('bzForm').hidden = false; bzPintar();
   });
   bzPintar();
+
+  // Cambio de idioma: rearmar lo que se escribe con JavaScript
+  document.addEventListener('bhlang', function () {
+    estados(); pintar(); bzPintar();
+    if (!$('bzGracias').hidden) bzTextoGracias();
+  });
 
   // Pantalla completa
   var pc = document.getElementById('pc');
